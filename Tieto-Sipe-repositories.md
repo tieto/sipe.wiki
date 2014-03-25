@@ -23,6 +23,6 @@ The only build recipe set up there so far is for [compiling Pidgin 3 packages](h
 * for 14.04: `deb http://ppa.launchpad.net/sipe-collab/ppa/ubuntu trusty main`
 * for 13.10: `deb http://ppa.launchpad.net/sipe-collab/ppa/ubuntu saucy main`
 
-sipe build TODO
+pidgin-sipe build is TODO.
 
 Builds for libnice, Farstream, etc. will be created when features we're missing are implemented there.
