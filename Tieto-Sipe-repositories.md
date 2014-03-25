@@ -1,4 +1,4 @@
-[Tieto Sipe team](https://github.com/orgs/tieto/teams/sipe) assembles a couple of git repositories that serve as a staging area for our changes before they are contributed upstream.
+[Tieto Sipe team](https://github.com/orgs/tieto/teams/sipe) assembles a couple of git repositories that serve as a staging area for our changes before we contribute them upstream.
 
 ### Important branches
 
