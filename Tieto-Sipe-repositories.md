@@ -5,6 +5,7 @@
 **[sipe](https://github.com/tieto/sipe)**
 * **mob** mirrors [upstream development branch](http://repo.or.cz/w/siplcs.git?a=shortlog;h=mob)
 * **fixer** Sipe stable releases are in this branch (not of much concern to us)
+* **xhaakon-staging** development branch of Jakub Adam; unstable, frequent forced pushes; use with caution
 
 **[pidgin](https://github.com/tieto/pidgin)**
 * **default** mirrors upstream Pidgin 3.x development mercurial branch from http://hg.pidgin.im/pidgin/main/ (stable Pidgin 3.0 hasn't been released yet)
