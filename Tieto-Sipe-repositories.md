@@ -10,3 +10,19 @@
 * **default** mirrors upstream Pidgin 3.x development mercurial branch from http://hg.pidgin.im/pidgin/main/ (stable Pidgin 3.0 hasn't been released yet)
 * **release-2.x.y** Pidgin 2 development (current stable, legacy)
 * **launchpad** contains debian packaging for Pidgin 3. Occasionally merges latest upstream from *default*; serves as an input for build of Ubuntu DEBs on Launchpad
+
+**[libnice]**
+* TODO
+
+### Launchpad builds
+
+Builds are maintained by [sipe-collab](https://launchpad.net/~sipe-collab) team. Ask for membership in order to gain access.
+
+The only build recipe set up there so far is for [compiling Pidgin 3 packages](https://code.launchpad.net/~sipe-collab/+recipe/sipe-collab-daily) for Ubuntu 13.10 and 14.04. Anyone may install the packages from following PPAs:
+
+* for 14.04: `deb http://ppa.launchpad.net/sipe-collab/ppa/ubuntu trusty main`
+* for 13.10: `deb http://ppa.launchpad.net/sipe-collab/ppa/ubuntu saucy main`
+
+sipe build TODO
+
+Builds for libnice, Farstream, etc. will be created when features we're missing are implemented there.
