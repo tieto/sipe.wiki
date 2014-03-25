@@ -13,7 +13,10 @@
 * **launchpad** contains debian packaging for Pidgin 3. Occasionally merges latest upstream from *default*; serves as an input for build of Ubuntu DEBs on Launchpad
 
 **[libnice](https://github.com/tieto/libnice)**
-* TODO
+* **master** mirrors upstream libnice master branch from http://cgit.collabora.com/git/libnice.git/
+* **ice-tcp** Initial work-in-progress implementation of ice-tcp by Youness and George from Collabora
+* **ms-turn-tcp** Initial implementation of ms-turn-tcp by Jakub
+* **dev** Development branch for sipe project which aims to merge the above 3 branches together cleanly
 
 ### Launchpad builds
 
