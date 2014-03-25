@@ -18,7 +18,7 @@
 
 Builds are maintained by [sipe-collab](https://launchpad.net/~sipe-collab) team. Ask for membership in order to gain access.
 
-The only build recipe set up there so far is for [compiling Pidgin 3 packages](https://code.launchpad.net/~sipe-collab/+recipe/sipe-collab-daily) for Ubuntu 13.10 and 14.04. It's set up as a daily auto build, however this doesn't work for some reason unknown, and thus one has to trigger it manually from time to time.
+The only build recipe we have so far is for [compiling Pidgin 3 packages](https://code.launchpad.net/~sipe-collab/+recipe/sipe-collab-daily) for Ubuntu 13.10 and 14.04. It's set up as a daily auto build, however this doesn't work for some reason unknown, and thus one has to trigger it manually from time to time.
 
 Anyone may install the created packages from following PPAs:
 
