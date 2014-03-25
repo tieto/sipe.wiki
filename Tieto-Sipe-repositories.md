@@ -11,7 +11,7 @@
 * **release-2.x.y** Pidgin 2 development (current stable, legacy)
 * **launchpad** contains debian packaging for Pidgin 3. Occasionally merges latest upstream from *default*; serves as an input for build of Ubuntu DEBs on Launchpad
 
-**[libnice]**
+**[libnice](https://github.com/tieto/libnice)**
 * TODO
 
 ### Launchpad builds
