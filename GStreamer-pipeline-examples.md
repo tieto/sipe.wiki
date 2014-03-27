@@ -1,3 +1,1 @@
-A call using Sipe/Pidgin/Farstream/libnice.
-
-[]
+[A call using Sipe/Pidgin/Farstream/libnice](https://raw.githubusercontent.com/wiki/tieto/sipe/sipe_running_call_pipeline.png) ([source](https://raw.githubusercontent.com/wiki/tieto/sipe/sipe_running_call_pipeline.dot))
