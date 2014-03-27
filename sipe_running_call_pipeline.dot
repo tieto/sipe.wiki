@@ -1,0 +1,996 @@
+digraph pipeline {
+  rankdir=LR;
+  fontname="sans";
+  fontsize="10";
+  labelloc=t;
+  nodesep=.1;
+  ranksep=.2;
+  label="<GstPipeline>\npipeline0\n[>]";
+  node [style=filled, shape=box, fontsize="9", fontname="sans", margin="0.0,0.0"];
+  edge [labelfontsize="6", fontsize="9", fontname="monospace"];
+
+  subgraph cluster_pidgindefaultaudiosrc_0x7f42ddac0a90 {
+    fontname="Bitstream Vera Sans";
+    fontsize="8";
+    style=filled;
+    color=black;
+
+    label="GstBin\npidgindefaultaudiosrc\n[>]\nparent=(GstPipeline) pipeline0";
+    _proxypad7_0x7f42dd51fb70 [color=black, fillcolor="#ffdddd", label="proxypad7\n[>][bfb]", height="0.2", style="filled,solid"];
+  _proxypad7_0x7f42dd51fb70 -> pidgindefaultaudiosrc_0x7f42ddac0a90_ghostpad0_0x7f42ddba8c30 [style=dashed, minlen=0]
+    pidgindefaultaudiosrc_0x7f42ddac0a90_ghostpad0_0x7f42ddba8c30 [color=black, fillcolor="#ffdddd", label="ghostpad0\n[>][bfb]", height="0.2", style="filled,solid"];
+    fillcolor="#ffffff";
+    subgraph cluster_fakesink0_0x7f42ddbbb580 {
+      fontname="Bitstream Vera Sans";
+      fontsize="8";
+      style=filled;
+      color=black;
+
+      label="GstFakeSink\nfakesink0\n[>]\nparent=(GstBin) pidgindefaultaudiosrc\nsync=FALSE\nlast-sample=((GstSample*) 0x7f42dd0e7500)";
+      fakesink0_0x7f42ddbbb580_sink_0x7f42ddbb36f0 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+      fillcolor="#aaaaff";
+    }
+
+    subgraph cluster_tee_0x7f42dd18d8d0 {
+      fontname="Bitstream Vera Sans";
+      fontsize="8";
+      style=filled;
+      color=black;
+
+      label="GstTee\ntee\n[>]\nparent=(GstBin) pidgindefaultaudiosrc\nnum-src-pads=2";
+      tee_0x7f42dd18d8d0_sink_0x7f42ddbb34c0 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+      tee_0x7f42dd18d8d0_src_0_0x7f42dd51f6e0 [color=black, fillcolor="#ffaaaa", label="src_0\n[>][bfb]", height="0.2", style="filled,dashed"];
+      tee_0x7f42dd18d8d0_src_1_0x7f42dd51f920 [color=black, fillcolor="#ffaaaa", label="src_1\n[>][bfb]", height="0.2", style="filled,dashed"];
+      fillcolor="#aaffaa";
+    }
+
+    tee_0x7f42dd18d8d0_src_0_0x7f42dd51f6e0 -> fakesink0_0x7f42ddbbb580_sink_0x7f42ddbb36f0 [label="audio/x-raw\l              format: S16LE\l              layout: interleaved\l                rate: 44100\l            channels: 2\l        channel-mask: 0x0000000000000003\l"]
+    tee_0x7f42dd18d8d0_src_1_0x7f42dd51f920 -> _proxypad7_0x7f42dd51fb70 [label="audio/x-raw\l              format: S16LE\l              layout: interleaved\l                rate: 44100\l            channels: 2\l        channel-mask: 0x0000000000000003\l"]
+    subgraph cluster_pidgindefaultaudiosrc_0x7f42dd4e6a90 {
+      fontname="Bitstream Vera Sans";
+      fontsize="8";
+      style=filled;
+      color=black;
+
+      label="GstAutoAudioSrc\npidgindefaultaudiosrc\n[>]\nparent=(GstBin) pidgindefaultaudiosrc\nfilter-caps=audio/x-raw";
+      _proxypad6_0x7f42dd51f4b0 [color=black, fillcolor="#ffdddd", label="proxypad6\n[>][bfb]", height="0.2", style="filled,solid"];
+    _proxypad6_0x7f42dd51f4b0 -> pidgindefaultaudiosrc_0x7f42dd4e6a90_src_0x7f42ddba89d0 [style=dashed, minlen=0]
+      pidgindefaultaudiosrc_0x7f42dd4e6a90_src_0x7f42ddba89d0 [color=black, fillcolor="#ffdddd", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+      fillcolor="#ffffff";
+      subgraph cluster_pidgindefaultaudiosrc_actual_src_puls_0x7f42ddbd0ac0 {
+        fontname="Bitstream Vera Sans";
+        fontsize="8";
+        style=filled;
+        color=black;
+
+        label="GstPulseSrc\npidgindefaultaudiosrc-actual-src-puls\n[>]\nparent=(GstAutoAudioSrc) pidgindefaultaudiosrc\nblocksize=0\nactual-buffer-time=23775963\nactual-latency-time=9977\ndevice-name=\"Built-in Audio Analog Stereo\"\ncurrent-device=\"alsa_input.pci-0000_00_1b.0.analog-stereo\"\nsource-output-index=409\nvolume=0.363558";
+        pidgindefaultaudiosrc_actual_src_puls_0x7f42ddbd0ac0_src_0x7f42ddbb3290 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+        fillcolor="#ffaaaa";
+      }
+
+      pidgindefaultaudiosrc_actual_src_puls_0x7f42ddbd0ac0_src_0x7f42ddbb3290 -> _proxypad6_0x7f42dd51f4b0 [label="audio/x-raw\l              format: S16LE\l              layout: interleaved\l                rate: 44100\l            channels: 2\l        channel-mask: 0x0000000000000003\l"]
+    }
+
+    pidgindefaultaudiosrc_0x7f42dd4e6a90_src_0x7f42ddba89d0 -> tee_0x7f42dd18d8d0_sink_0x7f42ddbb34c0 [label="audio/x-raw\l              format: S16LE\l              layout: interleaved\l                rate: 44100\l            channels: 2\l        channel-mask: 0x0000000000000003\l"]
+  }
+
+  pidgindefaultaudiosrc_0x7f42ddac0a90_ghostpad0_0x7f42ddba8c30 -> conf_0x7f42dcebc340_0x7f42ddac08f0_ghostpad1_0x7f42ddba8e90 [label="audio/x-raw\l              format: S16LE\l              layout: interleaved\l                rate: 44100\l            channels: 2\l        channel-mask: 0x0000000000000003\l"]
+  subgraph cluster_conf_0x7f42dcebc340_0x7f42ddac08f0 {
+    fontname="Bitstream Vera Sans";
+    fontsize="8";
+    style=filled;
+    color=black;
+
+    label="GstBin\nconf_0x7f42dcebc340\n[>]\nparent=(GstPipeline) pipeline0";
+    _proxypad8_0x7f42dd51fdb0 [color=black, fillcolor="#ddddff", label="proxypad8\n[>][bfb]", height="0.2", style="filled,solid"];
+  conf_0x7f42dcebc340_0x7f42ddac08f0_ghostpad1_0x7f42ddba8e90 -> _proxypad8_0x7f42dd51fdb0 [style=dashed, minlen=0]
+    conf_0x7f42dcebc340_0x7f42ddac08f0_ghostpad1_0x7f42ddba8e90 [color=black, fillcolor="#ddddff", label="ghostpad1\n[>][bfb]", height="0.2", style="filled,solid"];
+    fillcolor="#ffffff";
+    subgraph cluster_tee3_0x7f421802e090 {
+      fontname="Bitstream Vera Sans";
+      fontsize="8";
+      style=filled;
+      color=black;
+
+      label="GstTee\ntee3\n[>]\nparent=(GstBin) conf_0x7f42dcebc340\nnum-src-pads=1";
+      tee3_0x7f421802e090_sink_0x7f421800bb30 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+      tee3_0x7f421802e090_src_0_0x7f4238027d90 [color=black, fillcolor="#ffaaaa", label="src_0\n[>][bfb]", height="0.2", style="filled,dashed"];
+      fillcolor="#aaffaa";
+    }
+
+    tee3_0x7f421802e090_src_0_0x7f4238027d90 -> queue0_0x7f42ddb1ac70_sink_0x7f421800abe0 [label="audio/x-raw\l              format: S16LE\l              layout: interleaved\l                rate: 8000\l            channels: 1\l"]
+    subgraph cluster_liveadder0_0x7f421801c110 {
+      fontname="Bitstream Vera Sans";
+      fontsize="8";
+      style=filled;
+      color=black;
+
+      label="GstLiveAdder\nliveadder0\n[>]\nparent=(GstBin) conf_0x7f42dcebc340";
+      liveadder0_0x7f421801c110_sink_0_0x7f4218030100 [color=black, fillcolor="#aaaaff", label="sink_0\n[>][bfb]", height="0.2", style="filled,dashed"];
+      liveadder0_0x7f421801c110_src_0x7f421800b900 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+      fillcolor="#aaffaa";
+    }
+
+    liveadder0_0x7f421801c110_src_0x7f421800b900 -> tee3_0x7f421802e090_sink_0x7f421800bb30 [label="audio/x-raw\l              format: S16LE\l              layout: interleaved\l                rate: 8000\l            channels: 1\l"]
+    subgraph cluster_autoaudiosink0_0x7f42dd2a0e20 {
+      fontname="Bitstream Vera Sans";
+      fontsize="8";
+      style=filled;
+      color=black;
+
+      label="GstAutoAudioSink\nautoaudiosink0\n[>]\nparent=(GstBin) conf_0x7f42dcebc340\nfilter-caps=audio/x-raw";
+      _proxypad23_0x7f4238027b60 [color=black, fillcolor="#ddddff", label="proxypad23\n[>][bfb]", height="0.2", style="filled,solid"];
+    autoaudiosink0_0x7f42dd2a0e20_sink_0x7f42380413b0 -> _proxypad23_0x7f4238027b60 [style=dashed, minlen=0]
+      autoaudiosink0_0x7f42dd2a0e20_sink_0x7f42380413b0 [color=black, fillcolor="#ddddff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+      fillcolor="#ffffff";
+      subgraph cluster_autoaudiosink0_actual_sink_pulse_0x7f4218022850 {
+        fontname="Bitstream Vera Sans";
+        fontsize="8";
+        style=filled;
+        color=black;
+
+        label="GstPulseSink\nautoaudiosink0-actual-sink-pulse\n[>]\nparent=(GstAutoAudioSink) autoaudiosink0\nenable-last-sample=FALSE\nbuffer-time=40000\nlatency-time=20000\ndevice=\"alsa_output.pci-0000_00_1b.0.analog-stereo\"\ncurrent-device=\"alsa_output.pci-0000_00_1b.0.analog-stereo\"\ndevice-name=\"Built-in Audio Analog Stereo\"\nvolume=0.063982";
+        autoaudiosink0_actual_sink_pulse_0x7f4218022850_sink_0x7f421800bd60 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+        fillcolor="#aaaaff";
+      }
+
+      _proxypad23_0x7f4238027b60 -> autoaudiosink0_actual_sink_pulse_0x7f4218022850_sink_0x7f421800bd60 [label="audio/x-raw\l              format: S16LE\l              layout: interleaved\l                rate: 8000\l            channels: 1\l"]
+    }
+
+    subgraph cluster_level0_0x7f4218017cb0 {
+      fontname="Bitstream Vera Sans";
+      fontsize="8";
+      style=filled;
+      color=black;
+
+      label="GstLevel\nlevel0\n[>]\nparent=(GstBin) conf_0x7f42dcebc340";
+      level0_0x7f4218017cb0_sink_0x7f421800b4a0 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+      level0_0x7f4218017cb0_src_0x7f421800b6d0 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+      fillcolor="#aaffaa";
+    }
+
+    level0_0x7f4218017cb0_src_0x7f421800b6d0 -> autoaudiosink0_0x7f42dd2a0e20_sink_0x7f42380413b0 [label="audio/x-raw\l              format: S16LE\l              layout: interleaved\l                rate: 8000\l            channels: 1\l"]
+    subgraph cluster_volume0_0x7f4218017480 {
+      fontname="Bitstream Vera Sans";
+      fontsize="8";
+      style=filled;
+      color=black;
+
+      label="GstVolume\nvolume0\n[>]\nparent=(GstBin) conf_0x7f42dcebc340\nvolume=5.000000";
+      volume0_0x7f4218017480_sink_0x7f421800b040 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+      volume0_0x7f4218017480_src_0x7f421800b270 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+      fillcolor="#aaffaa";
+    }
+
+    volume0_0x7f4218017480_src_0x7f421800b270 -> level0_0x7f4218017cb0_sink_0x7f421800b4a0 [label="audio/x-raw\l              format: S16LE\l              layout: interleaved\l                rate: 8000\l            channels: 1\l"]
+    subgraph cluster_queue0_0x7f42ddb1ac70 {
+      fontname="Bitstream Vera Sans";
+      fontsize="8";
+      style=filled;
+      color=black;
+
+      label="GstQueue\nqueue0\n[>]\nparent=(GstBin) conf_0x7f42dcebc340";
+      queue0_0x7f42ddb1ac70_sink_0x7f421800abe0 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+      queue0_0x7f42ddb1ac70_src_0x7f421800ae10 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+      fillcolor="#aaffaa";
+    }
+
+    queue0_0x7f42ddb1ac70_src_0x7f421800ae10 -> volume0_0x7f4218017480_sink_0x7f421800b040 [label="audio/x-raw\l              format: S16LE\l              layout: interleaved\l                rate: 8000\l            channels: 1\l"]
+    subgraph cluster_valve0_0x7f42ddb09640 {
+      fontname="Bitstream Vera Sans";
+      fontsize="8";
+      style=filled;
+      color=black;
+
+      label="GstValve\nvalve0\n[>]\nparent=(GstBin) conf_0x7f42dcebc340";
+      valve0_0x7f42ddb09640_sink_0x7f42ddbc6740 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+      valve0_0x7f42ddb09640_src_0x7f42ddbc6510 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+      fillcolor="#aaffaa";
+    }
+
+    valve0_0x7f42ddb09640_src_0x7f42ddbc6510 -> fsrtpconference0_0x7f42dcebc340_sink_1_0x7f42dd507af0 [label="audio/x-raw\l              format: S16LE\l              layout: interleaved\l                rate: 44100\l            channels: 2\l        channel-mask: 0x0000000000000003\l"]
+    subgraph cluster_sendlevel_audio_0x7f42ddbc49b0 {
+      fontname="Bitstream Vera Sans";
+      fontsize="8";
+      style=filled;
+      color=black;
+
+      label="GstLevel\nsendlevel_audio\n[>]\nparent=(GstBin) conf_0x7f42dcebc340";
+      sendlevel_audio_0x7f42ddbc49b0_sink_0x7f42ddbc60b0 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+      sendlevel_audio_0x7f42ddbc49b0_src_0x7f42ddbc62e0 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+      fillcolor="#aaffaa";
+    }
+
+    sendlevel_audio_0x7f42ddbc49b0_src_0x7f42ddbc62e0 -> valve0_0x7f42ddb09640_sink_0x7f42ddbc6740 [label="audio/x-raw\l              format: S16LE\l              layout: interleaved\l                rate: 44100\l            channels: 2\l        channel-mask: 0x0000000000000003\l"]
+    subgraph cluster_volume_audio_0x7f42ddbc2f00 {
+      fontname="Bitstream Vera Sans";
+      fontsize="8";
+      style=filled;
+      color=black;
+
+      label="GstVolume\nvolume_audio\n[>]\nparent=(GstBin) conf_0x7f42dcebc340\nvolume=2.100000";
+      volume_audio_0x7f42ddbc2f00_sink_0x7f42ddbb3b50 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+      volume_audio_0x7f42ddbc2f00_src_0x7f42ddbb3d80 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+      fillcolor="#aaffaa";
+    }
+
+    volume_audio_0x7f42ddbc2f00_src_0x7f42ddbb3d80 -> sendlevel_audio_0x7f42ddbc49b0_sink_0x7f42ddbc60b0 [label="audio/x-raw\l              format: S16LE\l              layout: interleaved\l                rate: 44100\l            channels: 2\l        channel-mask: 0x0000000000000003\l"]
+    subgraph cluster_tee0_0x7f42dd18da10 {
+      fontname="Bitstream Vera Sans";
+      fontsize="8";
+      style=filled;
+      color=black;
+
+      label="GstTee\ntee0\n[>]\nparent=(GstBin) conf_0x7f42dcebc340\nnum-src-pads=1";
+      tee0_0x7f42dd18da10_sink_0x7f42ddbb3920 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+      tee0_0x7f42dd18da10_src_0_0x7f42ddbc0030 [color=black, fillcolor="#ffaaaa", label="src_0\n[>][bfb]", height="0.2", style="filled,dashed"];
+      fillcolor="#aaffaa";
+    }
+
+    _proxypad8_0x7f42dd51fdb0 -> tee0_0x7f42dd18da10_sink_0x7f42ddbb3920 [label="audio/x-raw\l              format: S16LE\l              layout: interleaved\l                rate: 44100\l            channels: 2\l        channel-mask: 0x0000000000000003\l"]
+    tee0_0x7f42dd18da10_src_0_0x7f42ddbc0030 -> volume_audio_0x7f42ddbc2f00_sink_0x7f42ddbb3b50 [label="audio/x-raw\l              format: S16LE\l              layout: interleaved\l                rate: 44100\l            channels: 2\l        channel-mask: 0x0000000000000003\l"]
+    subgraph cluster_fsrtpconference0_0x7f42dcebc340 {
+      fontname="Bitstream Vera Sans";
+      fontsize="8";
+      style=filled;
+      color=black;
+
+      label="FsRtpConference\nfsrtpconference0\n[>]\nparent=(GstBin) conf_0x7f42dcebc340\nsdes=application/x-rtp-source-sdes, cname=(string)\\\"sip:jakub\\\\@bfst.de\\\\;opaque\\\\=user:epid:MxyA1Nesn1GuKNSU9tzxHwAA\\\\;gruu\\\", tool=(string)NULL, name=(string)NULL;";
+      _proxypad0_0x7f42dd51e2b0 [color=black, fillcolor="#ddddff", label="proxypad0\n[>][bfb]", height="0.2", style="filled,solid"];
+    fsrtpconference0_0x7f42dcebc340_sink_1_0x7f42dd507af0 -> _proxypad0_0x7f42dd51e2b0 [style=dashed, minlen=0]
+      fsrtpconference0_0x7f42dcebc340_sink_1_0x7f42dd507af0 [color=black, fillcolor="#ddddff", label="sink_1\n[>][bfb]", height="0.2", style="filled,solid"];
+      _proxypad22_0x7f4238027920 [color=black, fillcolor="#ffdddd", label="proxypad22\n[>][bfb]", height="0.2", style="filled,dotted"];
+    _proxypad22_0x7f4238027920 -> fsrtpconference0_0x7f42dcebc340_src_1_1601238786_0_0x7f4238041150 [style=dashed, minlen=0]
+      fsrtpconference0_0x7f42dcebc340_src_1_1601238786_0_0x7f4238041150 [color=black, fillcolor="#ffdddd", label="src_1_1601238786_0\n[>][bfb]", height="0.2", style="filled,dotted"];
+      fillcolor="#ffffff";
+      subgraph cluster_recv_1_1601238786_0_0x7f42ddbe1d80 {
+        fontname="Bitstream Vera Sans";
+        fontsize="8";
+        style=filled;
+        color=black;
+
+        label="FsRtpBinErrorDowngrade\nrecv_1_1601238786_0\n[>]\nparent=(FsRtpConference) fsrtpconference0";
+        _proxypad20_0x7f42380274a0 [color=black, fillcolor="#ddddff", label="proxypad20\n[>][bfb]", height="0.2", style="filled,solid"];
+      recv_1_1601238786_0_0x7f42ddbe1d80_sink_0x7f4238040c90 -> _proxypad20_0x7f42380274a0 [style=dashed, minlen=0]
+        recv_1_1601238786_0_0x7f42ddbe1d80_sink_0x7f4238040c90 [color=black, fillcolor="#ddddff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+        _proxypad21_0x7f42380276e0 [color=black, fillcolor="#ffdddd", label="proxypad21\n[>][bfb]", height="0.2", style="filled,solid"];
+      _proxypad21_0x7f42380276e0 -> recv_1_1601238786_0_0x7f42ddbe1d80_src_0x7f4238040ef0 [style=dashed, minlen=0]
+        recv_1_1601238786_0_0x7f42ddbe1d80_src_0x7f4238040ef0 [color=black, fillcolor="#ffdddd", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+        fillcolor="#ffffff";
+        subgraph cluster_spanplc0_0x7f42ddc40990 {
+          fontname="Bitstream Vera Sans";
+          fontsize="8";
+          style=filled;
+          color=black;
+
+          label="GstSpanPlc\nspanplc0\n[>]\nparent=(FsRtpBinErrorDowngrade) recv_1_1601238786_0";
+          spanplc0_0x7f42ddc40990_sink_0x7f421800a9b0 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+          spanplc0_0x7f42ddc40990_src_0x7f421800a780 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+          fillcolor="#aaffaa";
+        }
+
+        spanplc0_0x7f42ddc40990_src_0x7f421800a780 -> _proxypad21_0x7f42380276e0 [label="audio/x-raw\l              format: S16LE\l              layout: interleaved\l                rate: 8000\l            channels: 1\l"]
+        subgraph cluster_audioconvert4_0x7f421800da70 {
+          fontname="Bitstream Vera Sans";
+          fontsize="8";
+          style=filled;
+          color=black;
+
+          label="GstAudioConvert\naudioconvert4\n[>]\nparent=(FsRtpBinErrorDowngrade) recv_1_1601238786_0";
+          audioconvert4_0x7f421800da70_sink_0x7f421800a320 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+          audioconvert4_0x7f421800da70_src_0x7f421800a550 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+          fillcolor="#aaffaa";
+        }
+
+        audioconvert4_0x7f421800da70_src_0x7f421800a550 -> spanplc0_0x7f42ddc40990_sink_0x7f421800a9b0 [label="audio/x-raw\l              format: S16LE\l              layout: interleaved\l                rate: 8000\l            channels: 1\l"]
+        subgraph cluster_mulawdec0_0x7f421800d360 {
+          fontname="Bitstream Vera Sans";
+          fontsize="8";
+          style=filled;
+          color=black;
+
+          label="GstMuLawDec\nmulawdec0\n[>]\nparent=(FsRtpBinErrorDowngrade) recv_1_1601238786_0";
+          mulawdec0_0x7f421800d360_sink_0x7f422000fd40 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+          mulawdec0_0x7f421800d360_src_0x7f421800a0f0 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+          fillcolor="#aaffaa";
+        }
+
+        mulawdec0_0x7f421800d360_src_0x7f421800a0f0 -> audioconvert4_0x7f421800da70_sink_0x7f421800a320 [label="audio/x-raw\l              format: S16LE\l              layout: interleaved\l                rate: 8000\l            channels: 1\l"]
+        subgraph cluster_rtppcmudepay0_0x7f42dcebc9a0 {
+          fontname="Bitstream Vera Sans";
+          fontsize="8";
+          style=filled;
+          color=black;
+
+          label="GstRtpPcmuDepay\nrtppcmudepay0\n[>]\nparent=(FsRtpBinErrorDowngrade) recv_1_1601238786_0";
+          rtppcmudepay0_0x7f42dcebc9a0_sink_0x7f422000f8e0 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+          rtppcmudepay0_0x7f42dcebc9a0_src_0x7f422000fb10 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+          fillcolor="#aaffaa";
+        }
+
+        _proxypad20_0x7f42380274a0 -> rtppcmudepay0_0x7f42dcebc9a0_sink_0x7f422000f8e0 [label="application/x-rtp\l       encoding-name: PCMU\l          clock-rate: 8000\l               media: audio\l             payload: 0\l  farsight-send-profile: \"audioconvert\\ \\!\\ a... \"\l"]
+        rtppcmudepay0_0x7f42dcebc9a0_src_0x7f422000fb10 -> mulawdec0_0x7f421800d360_sink_0x7f422000fd40 [label="audio/x-mulaw\l            channels: 1\l                rate: 8000\l"]
+      }
+
+      recv_1_1601238786_0_0x7f42ddbe1d80_src_0x7f4238040ef0 -> output_recv_valve_1_1601238786_0_0x7f42ddc40730_sink_0x7f422000edf0 [label="audio/x-raw\l              format: S16LE\l              layout: interleaved\l                rate: 8000\l            channels: 1\l"]
+      subgraph cluster_input_recv_valve_1_1601238786_0_0x7f42ddc40860 {
+        fontname="Bitstream Vera Sans";
+        fontsize="8";
+        style=filled;
+        color=black;
+
+        label="GstValve\ninput_recv_valve_1_1601238786_0\n[>]\nparent=(FsRtpConference) fsrtpconference0";
+        input_recv_valve_1_1601238786_0_0x7f42ddc40860_sink_0x7f422000f6b0 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+        input_recv_valve_1_1601238786_0_0x7f42ddc40860_src_0x7f422000f480 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+        fillcolor="#aaffaa";
+      }
+
+      input_recv_valve_1_1601238786_0_0x7f42ddc40860_src_0x7f422000f480 -> recv_capsfilter_1_1601238786_0_0x7f42dd5119d0_sink_0x7f422000f020 [label="application/x-rtp\l       encoding-name: PCMU\l          clock-rate: 8000\l               media: audio\l             payload: 0\l  farsight-send-profile: \"audioconvert\\ \\!\\ a... \"\l"]
+      subgraph cluster_recv_capsfilter_1_1601238786_0_0x7f42dd5119d0 {
+        fontname="Bitstream Vera Sans";
+        fontsize="8";
+        style=filled;
+        color=black;
+
+        label="GstCapsFilter\nrecv_capsfilter_1_1601238786_0\n[>]\nparent=(FsRtpConference) fsrtpconference0\ncaps=application/x-rtp, encoding-name=(string)PCMU, clock-rate=(int)8000, media=(string)audio, payload=(int)0, farsight-send-profile=(string)\\\"audioconvert\\\\ \\\\!\\\\ audioresample\\\\ \\\\!\\\\ audioconvert\\\\ \\\\!\\\\ mulawenc\\\\ \\\\!\\\\ rtppcmupay\\\\ min-ptime\\\\=20000000\\\\ max-ptime\\\\=20000000\\\"";
+        recv_capsfilter_1_1601238786_0_0x7f42dd5119d0_sink_0x7f422000f020 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+        recv_capsfilter_1_1601238786_0_0x7f42dd5119d0_src_0x7f422000f250 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+        fillcolor="#aaffaa";
+      }
+
+      recv_capsfilter_1_1601238786_0_0x7f42dd5119d0_src_0x7f422000f250 -> recv_1_1601238786_0_0x7f42ddbe1d80_sink_0x7f4238040c90 [label="application/x-rtp\l       encoding-name: PCMU\l          clock-rate: 8000\l               media: audio\l             payload: 0\l  farsight-send-profile: \"audioconvert\\ \\!\\ a... \"\l"]
+      subgraph cluster_output_recv_valve_1_1601238786_0_0x7f42ddc40730 {
+        fontname="Bitstream Vera Sans";
+        fontsize="8";
+        style=filled;
+        color=black;
+
+        label="GstValve\noutput_recv_valve_1_1601238786_0\n[>]\nparent=(FsRtpConference) fsrtpconference0";
+        output_recv_valve_1_1601238786_0_0x7f42ddc40730_sink_0x7f422000edf0 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+        output_recv_valve_1_1601238786_0_0x7f42ddc40730_src_0x7f422000ebc0 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+        fillcolor="#aaffaa";
+      }
+
+      output_recv_valve_1_1601238786_0_0x7f42ddc40730_src_0x7f422000ebc0 -> _proxypad22_0x7f4238027920 [label="audio/x-raw\l              format: S16LE\l              layout: interleaved\l                rate: 8000\l            channels: 1\l"]
+      subgraph cluster_bin3_0x7f42ddbe1be0 {
+        fontname="Bitstream Vera Sans";
+        fontsize="8";
+        style=filled;
+        color=black;
+
+        label="GstBin\nbin3\n[>]\nparent=(FsRtpConference) fsrtpconference0";
+        _proxypad18_0x7f4238026ba0 [color=black, fillcolor="#ffdddd", label="proxypad18\n[>][bfb]", height="0.2", style="filled,solid"];
+      _proxypad18_0x7f4238026ba0 -> bin3_0x7f42ddbe1be0_src_0x7f4238040310 [style=dashed, minlen=0]
+        bin3_0x7f42ddbe1be0_src_0x7f4238040310 [color=black, fillcolor="#ffdddd", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+        fillcolor="#ffffff";
+        subgraph cluster_capsfilter1_0x7f42dd511070 {
+          fontname="Bitstream Vera Sans";
+          fontsize="8";
+          style=filled;
+          color=black;
+
+          label="GstCapsFilter\ncapsfilter1\n[>]\nparent=(GstBin) bin3\ncaps=application/x-rtp, encoding-name=(string)TELEPHONE-EVENT, clock-rate=(int)8000, media=(string)audio, payload=(int)101, events=(string)0-15";
+          capsfilter1_0x7f42dd511070_sink_0x7f423803d070 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+          capsfilter1_0x7f42dd511070_src_0x7f423803d2a0 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+          fillcolor="#aaffaa";
+        }
+
+        capsfilter1_0x7f42dd511070_src_0x7f423803d2a0 -> _proxypad18_0x7f4238026ba0 [label="application/x-rtp\l               media: audio\l       encoding-name: TELEPHONE-EVENT\l          clock-rate: 8000\l             payload: 101\l              events: 0-15\l                ssrc: 2193698865\l          clock-base: 1469863795\l         seqnum-base: 49339\l               ptime: 40\l"]
+        subgraph cluster_rtpdtmfsrc0_0x7f4238046270 {
+          fontname="Bitstream Vera Sans";
+          fontsize="8";
+          style=filled;
+          color=black;
+
+          label="GstRTPDTMFSrc\nrtpdtmfsrc0\n[>]\nparent=(GstBin) bin3\npt=101\nseqnum=49339";
+          rtpdtmfsrc0_0x7f4238046270_src_0x7f423803ce40 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+          fillcolor="#ffaaaa";
+        }
+
+        rtpdtmfsrc0_0x7f4238046270_src_0x7f423803ce40 -> capsfilter1_0x7f42dd511070_sink_0x7f423803d070 [label="application/x-rtp\l               media: audio\l       encoding-name: TELEPHONE-EVENT\l          clock-rate: 8000\l             payload: 101\l              events: 0-15\l                ssrc: 2193698865\l          clock-base: 1469863795\l         seqnum-base: 49339\l               ptime: 40\l"]
+      }
+
+      bin3_0x7f42ddbe1be0_src_0x7f4238040310 -> send_rtp_muxer_1_0x7f42dcee2690_pad6_0x7f423803d4d0 [label="application/x-rtp\l               media: audio\l       encoding-name: TELEPHONE-EVENT\l          clock-rate: 8000\l             payload: 101\l              events: 0-15\l                ssrc: 2193698865\l          clock-base: 1469863795\l         seqnum-base: 49339\l               ptime: 40\l"]
+      subgraph cluster_bin2_0x7f42ddbe18a0 {
+        fontname="Bitstream Vera Sans";
+        fontsize="8";
+        style=filled;
+        color=black;
+
+        label="GstBin\nbin2\n[>]\nparent=(FsRtpConference) fsrtpconference0";
+        _proxypad15_0x7f42380264e0 [color=black, fillcolor="#ffdddd", label="proxypad15\n[>][bfb]", height="0.2", style="filled,solid"];
+      _proxypad15_0x7f42380264e0 -> bin2_0x7f42ddbe18a0_src_0x7f42ddbe7b30 [style=dashed, minlen=0]
+        bin2_0x7f42ddbe18a0_src_0x7f42ddbe7b30 [color=black, fillcolor="#ffdddd", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+        fillcolor="#ffffff";
+        subgraph cluster_dtmf_send_codecbin_0_0x7f42ddbe1a40 {
+          fontname="Bitstream Vera Sans";
+          fontsize="8";
+          style=filled;
+          color=black;
+
+          label="GstBin\ndtmf_send_codecbin_0\n[>]\nparent=(GstBin) bin2";
+          _proxypad17_0x7f4238026960 [color=black, fillcolor="#ddddff", label="proxypad17\n[>][bfb]", height="0.2", style="filled,solid"];
+        dtmf_send_codecbin_0_0x7f42ddbe1a40_sink_0x7f42380400b0 -> _proxypad17_0x7f4238026960 [style=dashed, minlen=0]
+          dtmf_send_codecbin_0_0x7f42ddbe1a40_sink_0x7f42380400b0 [color=black, fillcolor="#ddddff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+          _proxypad16_0x7f4238026720 [color=black, fillcolor="#ffdddd", label="proxypad16\n[>][bfb]", height="0.2", style="filled,solid"];
+        _proxypad16_0x7f4238026720 -> dtmf_send_codecbin_0_0x7f42ddbe1a40_src_0x7f42ddbe7d90 [style=dashed, minlen=0]
+          dtmf_send_codecbin_0_0x7f42ddbe1a40_src_0x7f42ddbe7d90 [color=black, fillcolor="#ffdddd", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+          fillcolor="#ffffff";
+          subgraph cluster_audioconvert3_0x7f423803ebe0 {
+            fontname="Bitstream Vera Sans";
+            fontsize="8";
+            style=filled;
+            color=black;
+
+            label="GstAudioConvert\naudioconvert3\n[>]\nparent=(GstBin) dtmf_send_codecbin_0";
+            audioconvert3_0x7f423803ebe0_sink_0x7f423803c7b0 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+            audioconvert3_0x7f423803ebe0_src_0x7f423803c9e0 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+            fillcolor="#aaffaa";
+          }
+
+          _proxypad17_0x7f4238026960 -> audioconvert3_0x7f423803ebe0_sink_0x7f423803c7b0 [label="audio/x-raw\l              format: S16LE\l                rate: 8000\l            channels: 1\l              layout: interleaved\l"]
+          audioconvert3_0x7f423803ebe0_src_0x7f423803c9e0 -> audioresample1_0x7f423803e1e0_sink_0x7f423803c350 [label="audio/x-raw\l              format: S16LE\l                rate: 8000\l            channels: 1\l              layout: interleaved\l"]
+          subgraph cluster_audioresample1_0x7f423803e1e0 {
+            fontname="Bitstream Vera Sans";
+            fontsize="8";
+            style=filled;
+            color=black;
+
+            label="GstAudioResample\naudioresample1\n[>]\nparent=(GstBin) dtmf_send_codecbin_0";
+            audioresample1_0x7f423803e1e0_sink_0x7f423803c350 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+            audioresample1_0x7f423803e1e0_src_0x7f423803c580 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+            fillcolor="#aaffaa";
+          }
+
+          audioresample1_0x7f423803e1e0_src_0x7f423803c580 -> audioconvert2_0x7f423803b800_sink_0x7f4238031da0 [label="audio/x-raw\l              format: S16LE\l                rate: 8000\l            channels: 1\l              layout: interleaved\l"]
+          subgraph cluster_audioconvert2_0x7f423803b800 {
+            fontname="Bitstream Vera Sans";
+            fontsize="8";
+            style=filled;
+            color=black;
+
+            label="GstAudioConvert\naudioconvert2\n[>]\nparent=(GstBin) dtmf_send_codecbin_0";
+            audioconvert2_0x7f423803b800_sink_0x7f4238031da0 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+            audioconvert2_0x7f423803b800_src_0x7f423803c120 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+            fillcolor="#aaffaa";
+          }
+
+          audioconvert2_0x7f423803b800_src_0x7f423803c120 -> mulawenc1_0x7f423803a080_sink_0x7f4238031940 [label="audio/x-raw\l              format: S16LE\l                rate: 8000\l            channels: 1\l              layout: interleaved\l"]
+          subgraph cluster_mulawenc1_0x7f423803a080 {
+            fontname="Bitstream Vera Sans";
+            fontsize="8";
+            style=filled;
+            color=black;
+
+            label="GstMuLawEnc\nmulawenc1\n[>]\nparent=(GstBin) dtmf_send_codecbin_0";
+            mulawenc1_0x7f423803a080_sink_0x7f4238031940 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+            mulawenc1_0x7f423803a080_src_0x7f4238031b70 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+            fillcolor="#aaffaa";
+          }
+
+          mulawenc1_0x7f423803a080_src_0x7f4238031b70 -> rtppcmupay1_0x7f4238022690_sink_0x7f4238031710 [labeldistance="10", labelangle="0", label="                                                  ", taillabel="audio/x-mulaw\l                rate: [ 8000, 192000 ]\l            channels: [ 1, 2 ]\l", headlabel="audio/x-mulaw\l            channels: 1\l                rate: 8000\l"]
+          subgraph cluster_rtppcmupay1_0x7f4238022690 {
+            fontname="Bitstream Vera Sans";
+            fontsize="8";
+            style=filled;
+            color=black;
+
+            label="GstRtpPcmuPay\nrtppcmupay1\n[>]\nparent=(GstBin) dtmf_send_codecbin_0\npt=0\ntimestamp=3960959196\nseqnum=15439\nptime-multiple=20000000";
+            rtppcmupay1_0x7f4238022690_sink_0x7f4238031710 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+            rtppcmupay1_0x7f4238022690_src_0x7f42380314e0 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+            fillcolor="#aaffaa";
+          }
+
+          rtppcmupay1_0x7f4238022690_src_0x7f42380314e0 -> _proxypad16_0x7f4238026720 [labeldistance="10", labelangle="0", label="                                                  ", taillabel="application/x-rtp\l               media: audio\l             payload: 0\l          clock-rate: 8000\l       encoding-name: PCMU\lapplication/x-rtp\l               media: audio\l             payload: [ 96, 127 ]\l          clock-rate: [ 1, 2147483647 ]\l       encoding-name: PCMU\l", headlabel="ANY"]
+        }
+
+        dtmf_send_codecbin_0_0x7f42ddbe1a40_src_0x7f42ddbe7d90 -> capsfilter0_0x7f42dd510d50_sink_0x7f4238031080 [label="ANY"]
+        subgraph cluster_capsfilter0_0x7f42dd510d50 {
+          fontname="Bitstream Vera Sans";
+          fontsize="8";
+          style=filled;
+          color=black;
+
+          label="GstCapsFilter\ncapsfilter0\n[>]\nparent=(GstBin) bin2\ncaps=application/x-rtp, encoding-name=(string)PCMU, clock-rate=(int)8000, media=(string)audio, payload=(int)0, farsight-send-profile=(string)\\\"audioconvert\\\\ \\\\!\\\\ audioresample\\\\ \\\\!\\\\ audioconvert\\\\ \\\\!\\\\ mulawenc\\\\ \\\\!\\\\ rtppcmupay\\\\ min-ptime\\\\=20000000\\\\ max-ptime\\\\=20000000\\\"";
+          capsfilter0_0x7f42dd510d50_sink_0x7f4238031080 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+          capsfilter0_0x7f42dd510d50_src_0x7f42380312b0 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+          fillcolor="#aaffaa";
+        }
+
+        capsfilter0_0x7f42dd510d50_src_0x7f42380312b0 -> _proxypad15_0x7f42380264e0 [label="ANY"]
+        subgraph cluster_dtmfsrc0_0x7f42ddbd5000 {
+          fontname="Bitstream Vera Sans";
+          fontsize="8";
+          style=filled;
+          color=black;
+
+          label="GstDTMFSrc\ndtmfsrc0\n[>]\nparent=(GstBin) bin2";
+          dtmfsrc0_0x7f42ddbd5000_src_0x7f4238030e50 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+          fillcolor="#ffaaaa";
+        }
+
+        dtmfsrc0_0x7f42ddbd5000_src_0x7f4238030e50 -> dtmf_send_codecbin_0_0x7f42ddbe1a40_sink_0x7f42380400b0 [label="audio/x-raw\l              format: S16LE\l                rate: 8000\l            channels: 1\l              layout: interleaved\l"]
+      }
+
+      bin2_0x7f42ddbe18a0_src_0x7f42ddbe7b30 -> send_rtp_muxer_1_0x7f42dcee2690_pad5_0x7f423803cc10 [labeldistance="10", labelangle="0", label="                                                  ", taillabel="ANY", headlabel="application/x-rtp\l"]
+      subgraph cluster_send_1_0_0x7f42ddbe1700 {
+        fontname="Bitstream Vera Sans";
+        fontsize="8";
+        style=filled;
+        color=black;
+
+        label="GstBin\nsend_1_0\n[>]\nparent=(FsRtpConference) fsrtpconference0";
+        _proxypad14_0x7f42380262a0 [color=black, fillcolor="#ddddff", label="proxypad14\n[>][bfb]", height="0.2", style="filled,solid"];
+      send_1_0_0x7f42ddbe1700_sink_0x7f42ddbe78d0 -> _proxypad14_0x7f42380262a0 [style=dashed, minlen=0]
+        send_1_0_0x7f42ddbe1700_sink_0x7f42ddbe78d0 [color=black, fillcolor="#ddddff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+        _proxypad13_0x7f4238026060 [color=black, fillcolor="#ffdddd", label="proxypad13\n[>][bfb]", height="0.2", style="filled,solid"];
+      _proxypad13_0x7f4238026060 -> send_1_0_0x7f42ddbe1700_src_0x7f42ddbe7670 [style=dashed, minlen=0]
+        send_1_0_0x7f42ddbe1700_src_0x7f42ddbe7670 [color=black, fillcolor="#ffdddd", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+        fillcolor="#ffffff";
+        subgraph cluster_audioconvert1_0x7f423802e930 {
+          fontname="Bitstream Vera Sans";
+          fontsize="8";
+          style=filled;
+          color=black;
+
+          label="GstAudioConvert\naudioconvert1\n[>]\nparent=(GstBin) send_1_0";
+          audioconvert1_0x7f423802e930_sink_0x7f42380309f0 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+          audioconvert1_0x7f423802e930_src_0x7f4238030c20 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+          fillcolor="#aaffaa";
+        }
+
+        _proxypad14_0x7f42380262a0 -> audioconvert1_0x7f423802e930_sink_0x7f42380309f0 [label="audio/x-raw\l              format: S16LE\l              layout: interleaved\l                rate: 44100\l            channels: 2\l        channel-mask: 0x0000000000000003\l"]
+        audioconvert1_0x7f423802e930_src_0x7f4238030c20 -> audioresample0_0x7f423802df00_sink_0x7f4238030590 [label="audio/x-raw\l              format: S16LE\l              layout: interleaved\l                rate: 44100\l            channels: 2\l        channel-mask: 0x0000000000000003\l"]
+        subgraph cluster_audioresample0_0x7f423802df00 {
+          fontname="Bitstream Vera Sans";
+          fontsize="8";
+          style=filled;
+          color=black;
+
+          label="GstAudioResample\naudioresample0\n[>]\nparent=(GstBin) send_1_0";
+          audioresample0_0x7f423802df00_sink_0x7f4238030590 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+          audioresample0_0x7f423802df00_src_0x7f42380307c0 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+          fillcolor="#aaffaa";
+        }
+
+        audioresample0_0x7f423802df00_src_0x7f42380307c0 -> audioconvert0_0x7f423802b710_sink_0x7f4238030130 [label="audio/x-raw\l              format: S16LE\l              layout: interleaved\l                rate: 8000\l            channels: 2\l        channel-mask: 0x0000000000000003\l"]
+        subgraph cluster_audioconvert0_0x7f423802b710 {
+          fontname="Bitstream Vera Sans";
+          fontsize="8";
+          style=filled;
+          color=black;
+
+          label="GstAudioConvert\naudioconvert0\n[>]\nparent=(GstBin) send_1_0";
+          audioconvert0_0x7f423802b710_sink_0x7f4238030130 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+          audioconvert0_0x7f423802b710_src_0x7f4238030360 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+          fillcolor="#aaffaa";
+        }
+
+        audioconvert0_0x7f423802b710_src_0x7f4238030360 -> mulawenc0_0x7f4238021cf0_sink_0x7f42ddc15ac0 [label="audio/x-raw\l              layout: interleaved\l                rate: 8000\l              format: S16LE\l            channels: 1\l"]
+        subgraph cluster_mulawenc0_0x7f4238021cf0 {
+          fontname="Bitstream Vera Sans";
+          fontsize="8";
+          style=filled;
+          color=black;
+
+          label="GstMuLawEnc\nmulawenc0\n[>]\nparent=(GstBin) send_1_0";
+          mulawenc0_0x7f4238021cf0_sink_0x7f42ddc15ac0 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+          mulawenc0_0x7f4238021cf0_src_0x7f42ddc15cf0 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+          fillcolor="#aaffaa";
+        }
+
+        mulawenc0_0x7f4238021cf0_src_0x7f42ddc15cf0 -> rtppcmupay0_0x7f4238022360_sink_0x7f42ddc15890 [label="audio/x-mulaw\l                rate: 8000\l            channels: 1\l"]
+        subgraph cluster_rtppcmupay0_0x7f4238022360 {
+          fontname="Bitstream Vera Sans";
+          fontsize="8";
+          style=filled;
+          color=black;
+
+          label="GstRtpPcmuPay\nrtppcmupay0\n[>]\nparent=(GstBin) send_1_0\npt=0\ntimestamp=3938512335\nseqnum=41361\nptime-multiple=20000000";
+          rtppcmupay0_0x7f4238022360_sink_0x7f42ddc15890 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+          rtppcmupay0_0x7f4238022360_src_0x7f42ddc15660 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+          fillcolor="#aaffaa";
+        }
+
+        rtppcmupay0_0x7f4238022360_src_0x7f42ddc15660 -> _proxypad13_0x7f4238026060 [label="application/x-rtp\l               media: audio\l          clock-rate: 8000\l       encoding-name: PCMU\l             payload: 0\l  farsight-send-profile: \"audioconvert\\ \\!\\ a... \"\l                ssrc: 2193698865\l    timestamp-offset: 3937905290\l       seqnum-offset: 37771\l"]
+      }
+
+      send_1_0_0x7f42ddbe1700_src_0x7f42ddbe7670 -> send_rtp_capsfilter_1_0x7f42dd5103f0_sink_0x7f42ddbb2c00 [label="application/x-rtp\l               media: audio\l          clock-rate: 8000\l       encoding-name: PCMU\l             payload: 0\l  farsight-send-profile: \"audioconvert\\ \\!\\ a... \"\l                ssrc: 2193698865\l    timestamp-offset: 3937905290\l       seqnum-offset: 37771\l"]
+      subgraph cluster_bin0_0x7f42ddac0c30 {
+        fontname="Bitstream Vera Sans";
+        fontsize="8";
+        style=filled;
+        color=black;
+
+        label="GstBin\nbin0\n[>]\nparent=(FsRtpConference) fsrtpconference0";
+        _proxypad9_0x7f42ddbc0280 [color=black, fillcolor="#ffdddd", label="proxypad9\n[>][bfb]", height="0.2", style="filled,solid"];
+      _proxypad9_0x7f42ddbc0280 -> bin0_0x7f42ddac0c30_src_1_0x7f42ddba90f0 [style=dashed, minlen=0]
+        bin0_0x7f42ddac0c30_src_1_0x7f42ddba90f0 [color=black, fillcolor="#ffdddd", label="src_1\n[>][bfb]", height="0.2", style="filled,solid"];
+        _proxypad11_0x7f42ddbc0940 [color=black, fillcolor="#ffdddd", label="proxypad11\n[>][bfb]", height="0.2", style="filled,solid"];
+      _proxypad11_0x7f42ddbc0940 -> bin0_0x7f42ddac0c30_src_2_0x7f42ddba95b0 [style=dashed, minlen=0]
+        bin0_0x7f42ddac0c30_src_2_0x7f42ddba95b0 [color=black, fillcolor="#ffdddd", label="src_2\n[>][bfb]", height="0.2", style="filled,solid"];
+        fillcolor="#ffffff";
+        subgraph cluster_nicesrc1_0x7f42dd496c00 {
+          fontname="Bitstream Vera Sans";
+          fontsize="8";
+          style=filled;
+          color=black;
+
+          label="GstNiceSrc\nnicesrc1\n[>]\nparent=(GstBin) bin0\ndo-timestamp=TRUE\nagent=((NiceAgent*) 0x7f42ddbef840)\nstream=1\ncomponent=2";
+          nicesrc1_0x7f42dd496c00_src_0x7f42ddc142b0 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+          fillcolor="#ffaaaa";
+        }
+
+        nicesrc1_0x7f42dd496c00_src_0x7f42ddc142b0 -> funnel1_0x7f42dd191ea0_pad4_0x7f42ddc144e0 [label="ANY"]
+        subgraph cluster_nicesrc0_0x7f42dd496850 {
+          fontname="Bitstream Vera Sans";
+          fontsize="8";
+          style=filled;
+          color=black;
+
+          label="GstNiceSrc\nnicesrc0\n[>]\nparent=(GstBin) bin0\ndo-timestamp=TRUE\nagent=((NiceAgent*) 0x7f42ddbef840)\nstream=1\ncomponent=1";
+          nicesrc0_0x7f42dd496850_src_0x7f42ddbc7af0 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+          fillcolor="#ffaaaa";
+        }
+
+        nicesrc0_0x7f42dd496850_src_0x7f42ddbc7af0 -> funnel0_0x7f42dd191d80_pad3_0x7f42ddbc7d20 [label="ANY"]
+        subgraph cluster_funnel1_0x7f42dd191ea0 {
+          fontname="Bitstream Vera Sans";
+          fontsize="8";
+          style=filled;
+          color=black;
+
+          label="GstFunnel\nfunnel1\n[>]\nparent=(GstBin) bin0";
+          funnel1_0x7f42dd191ea0_pad4_0x7f42ddc144e0 [color=black, fillcolor="#aaaaff", label="pad4\n[>][bfb]", height="0.2", style="filled,dashed"];
+          funnel1_0x7f42dd191ea0_src_0x7f42ddbc7000 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+          fillcolor="#aaffaa";
+        }
+
+        funnel1_0x7f42dd191ea0_src_0x7f42ddbc7000 -> _proxypad11_0x7f42ddbc0940 [label="ANY"]
+        subgraph cluster_funnel0_0x7f42dd191d80 {
+          fontname="Bitstream Vera Sans";
+          fontsize="8";
+          style=filled;
+          color=black;
+
+          label="GstFunnel\nfunnel0\n[>]\nparent=(GstBin) bin0";
+          funnel0_0x7f42dd191d80_pad3_0x7f42ddbc7d20 [color=black, fillcolor="#aaaaff", label="pad3\n[>][bfb]", height="0.2", style="filled,dashed"];
+          funnel0_0x7f42dd191d80_src_0x7f42ddbc6970 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+          fillcolor="#aaffaa";
+        }
+
+        funnel0_0x7f42dd191d80_src_0x7f42ddbc6970 -> _proxypad9_0x7f42ddbc0280 [label="ANY"]
+      }
+
+      bin0_0x7f42ddac0c30_src_1_0x7f42ddba90f0 -> recv_rtp_funnel_1_0x7f42dd191a20_pad1_0x7f42ddbc7690 [label="ANY"]
+      bin0_0x7f42ddac0c30_src_2_0x7f42ddba95b0 -> recv_rtcp_funnel_1_0x7f42dd191b40_pad2_0x7f42ddbc78c0 [label="ANY"]
+      subgraph cluster_bin1_0x7f42ddbe1080 {
+        fontname="Bitstream Vera Sans";
+        fontsize="8";
+        style=filled;
+        color=black;
+
+        label="GstBin\nbin1\n[>]\nparent=(FsRtpConference) fsrtpconference0\nasync-handling=TRUE";
+        _proxypad10_0x7f42ddbc04c0 [color=black, fillcolor="#ddddff", label="proxypad10\n[>][bfb]", height="0.2", style="filled,solid"];
+      bin1_0x7f42ddbe1080_sink_1_0x7f42ddba9350 -> _proxypad10_0x7f42ddbc04c0 [style=dashed, minlen=0]
+        bin1_0x7f42ddbe1080_sink_1_0x7f42ddba9350 [color=black, fillcolor="#ddddff", label="sink_1\n[>][bfb]", height="0.2", style="filled,solid"];
+        _proxypad12_0x7f42ddbc0b80 [color=black, fillcolor="#ddddff", label="proxypad12\n[>][bfb]", height="0.2", style="filled,solid"];
+      bin1_0x7f42ddbe1080_sink_2_0x7f42ddba9810 -> _proxypad12_0x7f42ddbc0b80 [style=dashed, minlen=0]
+        bin1_0x7f42ddbe1080_sink_2_0x7f42ddba9810 [color=black, fillcolor="#ddddff", label="sink_2\n[>][bfb]", height="0.2", style="filled,solid"];
+        fillcolor="#ffffff";
+        subgraph cluster_fsrtcpfilter0_0x7f42dd510710 {
+          fontname="Bitstream Vera Sans";
+          fontsize="8";
+          style=filled;
+          color=black;
+
+          label="FsRtcpFilter\nfsrtcpfilter0\n[>]\nparent=(GstBin) bin1\nsending=TRUE";
+          fsrtcpfilter0_0x7f42dd510710_sink_0x7f42ddc14710 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+          fsrtcpfilter0_0x7f42dd510710_src_0x7f42ddc14940 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+          fillcolor="#aaffaa";
+        }
+
+        fsrtcpfilter0_0x7f42dd510710_src_0x7f42ddc14940 -> nicesink1_0x7f42ddc1b1a0_sink_0x7f42ddc14b70 [label="application/x-rtcp\l"]
+        subgraph cluster_nicesink1_0x7f42ddc1b1a0 {
+          fontname="Bitstream Vera Sans";
+          fontsize="8";
+          style=filled;
+          color=black;
+
+          label="GstNiceSink\nnicesink1\n[>]\nparent=(GstBin) bin1\nsync=FALSE\nasync=FALSE\nlast-sample=((GstSample*) 0x7f42dd0e7500)\nagent=((NiceAgent*) 0x7f42ddbef840)\nstream=1\ncomponent=2";
+          nicesink1_0x7f42ddc1b1a0_sink_0x7f42ddc14b70 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+          fillcolor="#aaaaff";
+        }
+
+        subgraph cluster_nicesink0_0x7f42ddc16fd0 {
+          fontname="Bitstream Vera Sans";
+          fontsize="8";
+          style=filled;
+          color=black;
+
+          label="GstNiceSink\nnicesink0\n[>]\nparent=(GstBin) bin1\nsync=FALSE\nasync=FALSE\nlast-sample=((GstSample*) 0x7f42dd0e7500)\nagent=((NiceAgent*) 0x7f42ddbef840)\nstream=1\ncomponent=1";
+          nicesink0_0x7f42ddc16fd0_sink_0x7f42ddc14080 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+          fillcolor="#aaaaff";
+        }
+
+        subgraph cluster_fakesink2_0x7f42ddbe4560 {
+          fontname="Bitstream Vera Sans";
+          fontsize="8";
+          style=filled;
+          color=black;
+
+          label="GstFakeSink\nfakesink2\n[>]\nparent=(GstBin) bin1\nsync=FALSE\nasync=FALSE\nlast-sample=((GstSample*) 0x7f42dd0e7500)";
+          fakesink2_0x7f42ddbe4560_sink_0x7f42ddbc7460 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+          fillcolor="#aaaaff";
+        }
+
+        subgraph cluster_tee2_0x7f42dd18dc90 {
+          fontname="Bitstream Vera Sans";
+          fontsize="8";
+          style=filled;
+          color=black;
+
+          label="GstTee\ntee2\n[>]\nparent=(GstBin) bin1\nnum-src-pads=2";
+          tee2_0x7f42dd18dc90_sink_0x7f42ddbc7230 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+          tee2_0x7f42dd18dc90_src_0_0x7f42ddbc0db0 [color=black, fillcolor="#ffaaaa", label="src_0\n[>][bfb]", height="0.2", style="filled,dashed"];
+          tee2_0x7f42dd18dc90_src_1_0x7f42ddbc16b0 [color=black, fillcolor="#ffaaaa", label="src_1\n[>][bfb]", height="0.2", style="filled,dashed"];
+          fillcolor="#aaffaa";
+        }
+
+        _proxypad12_0x7f42ddbc0b80 -> tee2_0x7f42dd18dc90_sink_0x7f42ddbc7230 [label="application/x-rtcp\l"]
+        tee2_0x7f42dd18dc90_src_0_0x7f42ddbc0db0 -> fakesink2_0x7f42ddbe4560_sink_0x7f42ddbc7460 [label="application/x-rtcp\l"]
+        tee2_0x7f42dd18dc90_src_1_0x7f42ddbc16b0 -> fsrtcpfilter0_0x7f42dd510710_sink_0x7f42ddc14710 [label="application/x-rtcp\l"]
+        subgraph cluster_fakesink1_0x7f42ddbde120 {
+          fontname="Bitstream Vera Sans";
+          fontsize="8";
+          style=filled;
+          color=black;
+
+          label="GstFakeSink\nfakesink1\n[>]\nparent=(GstBin) bin1\nsync=FALSE\nasync=FALSE\nlast-sample=((GstSample*) 0x7f42dd0e7500)";
+          fakesink1_0x7f42ddbde120_sink_0x7f42ddbc6dd0 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+          fillcolor="#aaaaff";
+        }
+
+        subgraph cluster_tee1_0x7f42dd18db50 {
+          fontname="Bitstream Vera Sans";
+          fontsize="8";
+          style=filled;
+          color=black;
+
+          label="GstTee\ntee1\n[>]\nparent=(GstBin) bin1\nnum-src-pads=2";
+          tee1_0x7f42dd18db50_sink_0x7f42ddbc6ba0 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+          tee1_0x7f42dd18db50_src_0_0x7f42ddbc06f0 [color=black, fillcolor="#ffaaaa", label="src_0\n[>][bfb]", height="0.2", style="filled,dashed"];
+          tee1_0x7f42dd18db50_src_1_0x7f42ddbc1470 [color=black, fillcolor="#ffaaaa", label="src_1\n[>][bfb]", height="0.2", style="filled,dashed"];
+          fillcolor="#aaffaa";
+        }
+
+        _proxypad10_0x7f42ddbc04c0 -> tee1_0x7f42dd18db50_sink_0x7f42ddbc6ba0 [label="application/x-rtp\l               media: audio\l          clock-rate: 8000\l       encoding-name: PCMU\l             payload: 0\l  farsight-send-profile: \"audioconvert\\ \\!\\ a... \"\l                ssrc: 2193698865\l    timestamp-offset: 3937905290\l       seqnum-offset: 37771\l          clock-base: 3921728476\l         seqnum-base: 60012\l"]
+        tee1_0x7f42dd18db50_src_0_0x7f42ddbc06f0 -> fakesink1_0x7f42ddbde120_sink_0x7f42ddbc6dd0 [label="application/x-rtp\l               media: audio\l          clock-rate: 8000\l       encoding-name: PCMU\l             payload: 0\l  farsight-send-profile: \"audioconvert\\ \\!\\ a... \"\l                ssrc: 2193698865\l    timestamp-offset: 3937905290\l       seqnum-offset: 37771\l          clock-base: 3921728476\l         seqnum-base: 60012\l"]
+        tee1_0x7f42dd18db50_src_1_0x7f42ddbc1470 -> nicesink0_0x7f42ddc16fd0_sink_0x7f42ddc14080 [label="application/x-rtp\l               media: audio\l          clock-rate: 8000\l       encoding-name: PCMU\l             payload: 0\l  farsight-send-profile: \"audioconvert\\ \\!\\ a... \"\l                ssrc: 2193698865\l    timestamp-offset: 3937905290\l       seqnum-offset: 37771\l          clock-base: 3921728476\l         seqnum-base: 60012\l"]
+      }
+
+      subgraph cluster_send_rtp_capsfilter_1_0x7f42dd5103f0 {
+        fontname="Bitstream Vera Sans";
+        fontsize="8";
+        style=filled;
+        color=black;
+
+        label="GstCapsFilter\nsend_rtp_capsfilter_1\n[>]\nparent=(FsRtpConference) fsrtpconference0\ncaps=application/x-rtp, encoding-name=(string)PCMU, clock-rate=(int)8000, media=(string)audio, payload=(int)0, farsight-send-profile=(string)\\\"audioconvert\\\\ \\\\!\\\\ audioresample\\\\ \\\\!\\\\ audioconvert\\\\ \\\\!\\\\ mulawenc\\\\ \\\\!\\\\ rtppcmupay\\\\ min-ptime\\\\=20000000\\\\ max-ptime\\\\=20000000\\\"";
+        send_rtp_capsfilter_1_0x7f42dd5103f0_sink_0x7f42ddbb2c00 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+        send_rtp_capsfilter_1_0x7f42dd5103f0_src_0x7f42ddbb2e30 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+        fillcolor="#aaffaa";
+      }
+
+      send_rtp_capsfilter_1_0x7f42dd5103f0_src_0x7f42ddbb2e30 -> send_rtp_muxer_1_0x7f42dcee2690_pad0_0x7f42ddbb3060 [label="application/x-rtp\l               media: audio\l          clock-rate: 8000\l       encoding-name: PCMU\l             payload: 0\l  farsight-send-profile: \"audioconvert\\ \\!\\ a... \"\l                ssrc: 2193698865\l    timestamp-offset: 3937905290\l       seqnum-offset: 37771\l"]
+      subgraph cluster_send_rtcp_tee_1_0x7f42dd18d790 {
+        fontname="Bitstream Vera Sans";
+        fontsize="8";
+        style=filled;
+        color=black;
+
+        label="GstTee\nsend_rtcp_tee_1\n[>]\nparent=(FsRtpConference) fsrtpconference0\nnum-src-pads=1";
+        send_rtcp_tee_1_0x7f42dd18d790_sink_0x7f42ddbb27a0 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+        send_rtcp_tee_1_0x7f42dd18d790_src_0_0x7f42ddbc1230 [color=black, fillcolor="#ffaaaa", label="src_0\n[>][bfb]", height="0.2", style="filled,dashed"];
+        fillcolor="#aaffaa";
+      }
+
+      send_rtcp_tee_1_0x7f42dd18d790_src_0_0x7f42ddbc1230 -> bin1_0x7f42ddbe1080_sink_2_0x7f42ddba9810 [label="application/x-rtcp\l"]
+      subgraph cluster_send_rtp_tee_1_0x7f42dd18d650 {
+        fontname="Bitstream Vera Sans";
+        fontsize="8";
+        style=filled;
+        color=black;
+
+        label="GstTee\nsend_rtp_tee_1\n[>]\nparent=(FsRtpConference) fsrtpconference0\nnum-src-pads=1";
+        send_rtp_tee_1_0x7f42dd18d650_sink_0x7f42ddbb2570 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+        send_rtp_tee_1_0x7f42dd18d650_src_0_0x7f42ddbc0ff0 [color=black, fillcolor="#ffaaaa", label="src_0\n[>][bfb]", height="0.2", style="filled,dashed"];
+        fillcolor="#aaffaa";
+      }
+
+      send_rtp_tee_1_0x7f42dd18d650_src_0_0x7f42ddbc0ff0 -> bin1_0x7f42ddbe1080_sink_1_0x7f42ddba9350 [label="application/x-rtp\l               media: audio\l          clock-rate: 8000\l       encoding-name: PCMU\l             payload: 0\l  farsight-send-profile: \"audioconvert\\ \\!\\ a... \"\l                ssrc: 2193698865\l    timestamp-offset: 3937905290\l       seqnum-offset: 37771\l          clock-base: 3921728476\l         seqnum-base: 60012\l"]
+      subgraph cluster_send_rtp_muxer_1_0x7f42dcee2690 {
+        fontname="Bitstream Vera Sans";
+        fontsize="8";
+        style=filled;
+        color=black;
+
+        label="GstRTPDTMFMux\nsend_rtp_muxer_1\n[>]\nparent=(FsRtpConference) fsrtpconference0\nseqnum=63603";
+        send_rtp_muxer_1_0x7f42dcee2690_pad0_0x7f42ddbb3060 [color=black, fillcolor="#aaaaff", label="pad0\n[>][bfb]", height="0.2", style="filled,dashed"];
+        send_rtp_muxer_1_0x7f42dcee2690_pad5_0x7f423803cc10 [color=black, fillcolor="#aaaaff", label="pad5\n[>][bfb]", height="0.2", style="filled,dashed"];
+        send_rtp_muxer_1_0x7f42dcee2690_pad6_0x7f423803d4d0 [color=black, fillcolor="#aaaaff", label="pad6\n[>][bfb]", height="0.2", style="filled,dashed"];
+        send_rtp_muxer_1_0x7f42dcee2690_src_0x7f42ddba7cf0 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+        fillcolor="#aaffaa";
+      }
+
+      send_rtp_muxer_1_0x7f42dcee2690_src_0x7f42ddba7cf0 -> rtpbin0_0x7f42dcebc550_send_rtp_sink_1_0x7f42ddba82b0 [label="application/x-rtp\l               media: audio\l          clock-rate: 8000\l       encoding-name: PCMU\l             payload: 0\l  farsight-send-profile: \"audioconvert\\ \\!\\ a... \"\l                ssrc: 2193698865\l    timestamp-offset: 3937905290\l       seqnum-offset: 37771\l          clock-base: 3921728476\l         seqnum-base: 60012\l"]
+      subgraph cluster_recv_rtcp_funnel_1_0x7f42dd191b40 {
+        fontname="Bitstream Vera Sans";
+        fontsize="8";
+        style=filled;
+        color=black;
+
+        label="GstFunnel\nrecv_rtcp_funnel_1\n[>]\nparent=(FsRtpConference) fsrtpconference0";
+        recv_rtcp_funnel_1_0x7f42dd191b40_pad2_0x7f42ddbc78c0 [color=black, fillcolor="#aaaaff", label="pad2\n[>][bfb]", height="0.2", style="filled,dashed"];
+        recv_rtcp_funnel_1_0x7f42dd191b40_src_0x7f42ddba7660 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+        fillcolor="#aaffaa";
+      }
+
+      recv_rtcp_funnel_1_0x7f42dd191b40_src_0x7f42ddba7660 -> rtpbin0_0x7f42dcebc550_recv_rtcp_sink_1_0x7f42ddba8050 [labeldistance="10", labelangle="0", label="                                                  ", taillabel="ANY", headlabel="application/x-rtcp\l"]
+      subgraph cluster_recv_rtp_funnel_1_0x7f42dd191a20 {
+        fontname="Bitstream Vera Sans";
+        fontsize="8";
+        style=filled;
+        color=black;
+
+        label="GstFunnel\nrecv_rtp_funnel_1\n[>]\nparent=(FsRtpConference) fsrtpconference0";
+        recv_rtp_funnel_1_0x7f42dd191a20_pad1_0x7f42ddbc7690 [color=black, fillcolor="#aaaaff", label="pad1\n[>][bfb]", height="0.2", style="filled,dashed"];
+        recv_rtp_funnel_1_0x7f42dd191a20_src_0x7f42ddba6b70 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+        fillcolor="#aaffaa";
+      }
+
+      recv_rtp_funnel_1_0x7f42dd191a20_src_0x7f42ddba6b70 -> rtpbin0_0x7f42dcebc550_recv_rtp_sink_1_0x7f42dd507d50 [labeldistance="10", labelangle="0", label="                                                  ", taillabel="ANY", headlabel="application/x-rtp\l"]
+      subgraph cluster_valve_send_1_0x7f42ddb093e0 {
+        fontname="Bitstream Vera Sans";
+        fontsize="8";
+        style=filled;
+        color=black;
+
+        label="GstValve\nvalve_send_1\n[>]\nparent=(FsRtpConference) fsrtpconference0";
+        valve_send_1_0x7f42ddb093e0_sink_0x7f42ddba6940 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+        valve_send_1_0x7f42ddb093e0_src_0x7f42ddba6710 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+        fillcolor="#aaffaa";
+      }
+
+      valve_send_1_0x7f42ddb093e0_src_0x7f42ddba6710 -> send_1_0_0x7f42ddbe1700_sink_0x7f42ddbe78d0 [label="audio/x-raw\l              format: S16LE\l              layout: interleaved\l                rate: 44100\l            channels: 2\l        channel-mask: 0x0000000000000003\l"]
+      subgraph cluster_valve_discovery_1_0x7f42ddb092b0 {
+        fontname="Bitstream Vera Sans";
+        fontsize="8";
+        style=filled;
+        color=black;
+
+        label="GstValve\nvalve_discovery_1\n[>]\nparent=(FsRtpConference) fsrtpconference0";
+        valve_discovery_1_0x7f42ddb092b0_sink_0x7f42ddba64e0 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+        valve_discovery_1_0x7f42ddb092b0_src_0x7f42ddba62b0 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+        fillcolor="#aaffaa";
+      }
+
+      subgraph cluster_send_tee_1_0x7f42dd18d510 {
+        fontname="Bitstream Vera Sans";
+        fontsize="8";
+        style=filled;
+        color=black;
+
+        label="GstTee\nsend_tee_1\n[>]\nparent=(FsRtpConference) fsrtpconference0\nnum-src-pads=2";
+        send_tee_1_0x7f42dd18d510_sink_0x7f42ddba6080 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+        send_tee_1_0x7f42dd18d510_src_0_0x7f42dd51e4e0 [color=black, fillcolor="#ffaaaa", label="src_0\n[>][bfb]", height="0.2", style="filled,dashed"];
+        send_tee_1_0x7f42dd18d510_src_1_0x7f42dd51e720 [color=black, fillcolor="#ffaaaa", label="src_1\n[>][bfb]", height="0.2", style="filled,dashed"];
+        fillcolor="#aaffaa";
+      }
+
+      _proxypad0_0x7f42dd51e2b0 -> send_tee_1_0x7f42dd18d510_sink_0x7f42ddba6080 [label="audio/x-raw\l              format: S16LE\l              layout: interleaved\l                rate: 44100\l            channels: 2\l        channel-mask: 0x0000000000000003\l"]
+      send_tee_1_0x7f42dd18d510_src_0_0x7f42dd51e4e0 -> valve_discovery_1_0x7f42ddb092b0_sink_0x7f42ddba64e0 [label="audio/x-raw\l              format: S16LE\l              layout: interleaved\l                rate: 44100\l            channels: 2\l        channel-mask: 0x0000000000000003\l"]
+      send_tee_1_0x7f42dd18d510_src_1_0x7f42dd51e720 -> valve_send_1_0x7f42ddb093e0_sink_0x7f42ddba6940 [label="audio/x-raw\l              format: S16LE\l              layout: interleaved\l                rate: 44100\l            channels: 2\l        channel-mask: 0x0000000000000003\l"]
+      subgraph cluster_rtpbin0_0x7f42dcebc550 {
+        fontname="Bitstream Vera Sans";
+        fontsize="8";
+        style=filled;
+        color=black;
+
+        label="GstRtpBin\nrtpbin0\n[>]\nparent=(FsRtpConference) fsrtpconference0\nlatency=100\nsdes=application/x-rtp-source-sdes, cname=(string)\\\"sip:jakub\\\\@bfst.de\\\\;opaque\\\\=user:epid:MxyA1Nesn1GuKNSU9tzxHwAA\\\\;gruu\\\", tool=(string)NULL, name=(string)NULL;";
+        _proxypad1_0x7f42dd51e970 [color=black, fillcolor="#ddddff", label="proxypad1\n[>][bfb]", height="0.2", style="filled,dashed"];
+      rtpbin0_0x7f42dcebc550_recv_rtp_sink_1_0x7f42dd507d50 -> _proxypad1_0x7f42dd51e970 [style=dashed, minlen=0]
+        rtpbin0_0x7f42dcebc550_recv_rtp_sink_1_0x7f42dd507d50 [color=black, fillcolor="#ddddff", label="recv_rtp_sink_1\n[>][bfb]", height="0.2", style="filled,dashed"];
+        _proxypad2_0x7f42dd51ebb0 [color=black, fillcolor="#ddddff", label="proxypad2\n[>][bfb]", height="0.2", style="filled,dashed"];
+      rtpbin0_0x7f42dcebc550_recv_rtcp_sink_1_0x7f42ddba8050 -> _proxypad2_0x7f42dd51ebb0 [style=dashed, minlen=0]
+        rtpbin0_0x7f42dcebc550_recv_rtcp_sink_1_0x7f42ddba8050 [color=black, fillcolor="#ddddff", label="recv_rtcp_sink_1\n[>][bfb]", height="0.2", style="filled,dashed"];
+        _proxypad3_0x7f42dd51edf0 [color=black, fillcolor="#ddddff", label="proxypad3\n[>][bfb]", height="0.2", style="filled,dashed"];
+      rtpbin0_0x7f42dcebc550_send_rtp_sink_1_0x7f42ddba82b0 -> _proxypad3_0x7f42dd51edf0 [style=dashed, minlen=0]
+        rtpbin0_0x7f42dcebc550_send_rtp_sink_1_0x7f42ddba82b0 [color=black, fillcolor="#ddddff", label="send_rtp_sink_1\n[>][bfb]", height="0.2", style="filled,dashed"];
+        _proxypad4_0x7f42dd51f030 [color=black, fillcolor="#ffdddd", label="proxypad4\n[>][bfb]", height="0.2", style="filled,dotted"];
+      _proxypad4_0x7f42dd51f030 -> rtpbin0_0x7f42dcebc550_send_rtp_src_1_0x7f42ddba8510 [style=dashed, minlen=0]
+        rtpbin0_0x7f42dcebc550_send_rtp_src_1_0x7f42ddba8510 [color=black, fillcolor="#ffdddd", label="send_rtp_src_1\n[>][bfb]", height="0.2", style="filled,dotted"];
+        _proxypad5_0x7f42dd51f270 [color=black, fillcolor="#ffdddd", label="proxypad5\n[>][bfb]", height="0.2", style="filled,dashed"];
+      _proxypad5_0x7f42dd51f270 -> rtpbin0_0x7f42dcebc550_send_rtcp_src_1_0x7f42ddba8770 [style=dashed, minlen=0]
+        rtpbin0_0x7f42dcebc550_send_rtcp_src_1_0x7f42ddba8770 [color=black, fillcolor="#ffdddd", label="send_rtcp_src_1\n[>][bfb]", height="0.2", style="filled,dashed"];
+        _proxypad19_0x7f4238027260 [color=black, fillcolor="#ffdddd", label="proxypad19\n[>][bfb]", height="0.2", style="filled,dotted"];
+      _proxypad19_0x7f4238027260 -> rtpbin0_0x7f42dcebc550_recv_rtp_src_1_1601238786_0_0x7f4238040a30 [style=dashed, minlen=0]
+        rtpbin0_0x7f42dcebc550_recv_rtp_src_1_1601238786_0_0x7f4238040a30 [color=black, fillcolor="#ffdddd", label="recv_rtp_src_1_1601238786_0\n[>][bfb]", height="0.2", style="filled,dotted"];
+        fillcolor="#ffffff";
+        subgraph cluster_rtpjitterbuffer0_0x7f42200082f0 {
+          fontname="Bitstream Vera Sans";
+          fontsize="8";
+          style=filled;
+          color=black;
+
+          label="GstRtpJitterBuffer\nrtpjitterbuffer0\n[>]\nparent=(GstRtpBin) rtpbin0\nlatency=100";
+          rtpjitterbuffer0_0x7f42200082f0_sink_0x7f423803dd90 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+          rtpjitterbuffer0_0x7f42200082f0_sink_rtcp_0x7f422000e300 [color=black, fillcolor="#aaaaff", label="sink_rtcp\n[>][bfb]", height="0.2", style="filled,dashed"];
+          rtpjitterbuffer0_0x7f42200082f0_src_0x7f423803db60 [color=black, fillcolor="#ffaaaa", label="src\n[>][bfb]", height="0.2", style="filled,solid"];
+          fillcolor="#aaffaa";
+        }
+
+        rtpjitterbuffer0_0x7f42200082f0_src_0x7f423803db60 -> rtpptdemux0_0x7f42ddc2bea0_sink_0x7f422000e0d0 [label="application/x-rtp\l"]
+        subgraph cluster_rtpptdemux0_0x7f42ddc2bea0 {
+          fontname="Bitstream Vera Sans";
+          fontsize="8";
+          style=filled;
+          color=black;
+
+          label="GstRtpPtDemux\nrtpptdemux0\n[>]\nparent=(GstRtpBin) rtpbin0";
+          rtpptdemux0_0x7f42ddc2bea0_sink_0x7f422000e0d0 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+          rtpptdemux0_0x7f42ddc2bea0_src_0_0x7f422000e990 [color=black, fillcolor="#ffaaaa", label="src_0\n[>][bfb]", height="0.2", style="filled,dotted"];
+          fillcolor="#aaffaa";
+        }
+
+        rtpptdemux0_0x7f42ddc2bea0_src_0_0x7f422000e990 -> _proxypad19_0x7f4238027260 [label="application/x-rtp\l       encoding-name: PCMU\l          clock-rate: 8000\l               media: audio\l             payload: 0\l  farsight-send-profile: \"audioconvert\\ \\!\\ a... \"\l"]
+        subgraph cluster_rtpssrcdemux0_0x7f42ddb09510 {
+          fontname="Bitstream Vera Sans";
+          fontsize="8";
+          style=filled;
+          color=black;
+
+          label="GstRtpSsrcDemux\nrtpssrcdemux0\n[>]\nparent=(GstRtpBin) rtpbin0";
+          rtpssrcdemux0_0x7f42ddb09510_sink_0x7f42ddba6da0 [color=black, fillcolor="#aaaaff", label="sink\n[>][bfb]", height="0.2", style="filled,solid"];
+          rtpssrcdemux0_0x7f42ddb09510_rtcp_sink_0x7f42ddba6fd0 [color=black, fillcolor="#aaaaff", label="rtcp_sink\n[>][bfb]", height="0.2", style="filled,solid"];
+          rtpssrcdemux0_0x7f42ddb09510_src_1601238786_0x7f423803d700 [color=black, fillcolor="#ffaaaa", label="src_1601238786\n[>][bfb]", height="0.2", style="filled,dotted"];
+          rtpssrcdemux0_0x7f42ddb09510_rtcp_src_1601238786_0x7f423803d930 [color=black, fillcolor="#ffaaaa", label="rtcp_src_1601238786\n[>][bfb]", height="0.2", style="filled,dotted"];
+          fillcolor="#aaffaa";
+        }
+
+        rtpssrcdemux0_0x7f42ddb09510_src_1601238786_0x7f423803d700 -> rtpjitterbuffer0_0x7f42200082f0_sink_0x7f423803dd90 [labeldistance="10", labelangle="0", label="                                                  ", taillabel="application/x-rtp\l", headlabel="application/x-rtp\l          clock-rate: [ 1, 2147483647 ]\l"]
+        rtpssrcdemux0_0x7f42ddb09510_rtcp_src_1601238786_0x7f423803d930 -> rtpjitterbuffer0_0x7f42200082f0_sink_rtcp_0x7f422000e300 [label="application/x-rtcp\l"]
+        subgraph cluster_rtpsession0_0x7f42ddbac0a0 {
+          fontname="Bitstream Vera Sans";
+          fontsize="8";
+          style=filled;
+          color=black;
+
+          label="GstRtpSession\nrtpsession0\n[>]\nparent=(GstRtpBin) rtpbin0\nbandwidth=0.000000\nrtcp-fraction=0.050000\nsdes=application/x-rtp-source-sdes, cname=(string)\\\"sip:jakub\\\\@bfst.de\\\\;opaque\\\\=user:epid:MxyA1Nesn1GuKNSU9tzxHwAA\\\\;gruu\\\", tool=(string)NULL, name=(string)NULL;\nnum-sources=2\nnum-active-sources=2\ninternal-session=((RTPSession*) 0x7f42dd0aa5d0)";
+          rtpsession0_0x7f42ddbac0a0_recv_rtp_sink_0x7f42ddba7200 [color=black, fillcolor="#aaaaff", label="recv_rtp_sink\n[>][bfb]", height="0.2", style="filled,dashed"];
+          rtpsession0_0x7f42ddbac0a0_recv_rtcp_sink_0x7f42ddba7890 [color=black, fillcolor="#aaaaff", label="recv_rtcp_sink\n[>][bfb]", height="0.2", style="filled,dashed"];
+          rtpsession0_0x7f42ddbac0a0_send_rtp_sink_0x7f42ddbb2110 [color=black, fillcolor="#aaaaff", label="send_rtp_sink\n[>][bfb]", height="0.2", style="filled,dashed"];
+          rtpsession0_0x7f42ddbac0a0_recv_rtp_src_0x7f42ddba7430 [color=black, fillcolor="#ffaaaa", label="recv_rtp_src\n[>][bfb]", height="0.2", style="filled,dotted"];
+          rtpsession0_0x7f42ddbac0a0_sync_src_0x7f42ddba7ac0 [color=black, fillcolor="#ffaaaa", label="sync_src\n[>][bfb]", height="0.2", style="filled,dotted"];
+          rtpsession0_0x7f42ddbac0a0_send_rtp_src_0x7f42ddbb2340 [color=black, fillcolor="#ffaaaa", label="send_rtp_src\n[>][bfb]", height="0.2", style="filled,dotted"];
+          rtpsession0_0x7f42ddbac0a0_send_rtcp_src_0x7f42ddbb29d0 [color=black, fillcolor="#ffaaaa", label="send_rtcp_src\n[>][bfb]", height="0.2", style="filled,dashed"];
+          fillcolor="#aaffaa";
+        }
+
+        _proxypad1_0x7f42dd51e970 -> rtpsession0_0x7f42ddbac0a0_recv_rtp_sink_0x7f42ddba7200 [label="application/x-rtp\l"]
+        rtpsession0_0x7f42ddbac0a0_recv_rtp_src_0x7f42ddba7430 -> rtpssrcdemux0_0x7f42ddb09510_sink_0x7f42ddba6da0 [label="application/x-rtp\l"]
+        _proxypad2_0x7f42dd51ebb0 -> rtpsession0_0x7f42ddbac0a0_recv_rtcp_sink_0x7f42ddba7890 [label="application/x-rtcp\l"]
+        rtpsession0_0x7f42ddbac0a0_sync_src_0x7f42ddba7ac0 -> rtpssrcdemux0_0x7f42ddb09510_rtcp_sink_0x7f42ddba6fd0 [label="application/x-rtcp\l"]
+        _proxypad3_0x7f42dd51edf0 -> rtpsession0_0x7f42ddbac0a0_send_rtp_sink_0x7f42ddbb2110 [label="application/x-rtp\l               media: audio\l          clock-rate: 8000\l       encoding-name: PCMU\l             payload: 0\l  farsight-send-profile: \"audioconvert\\ \\!\\ a... \"\l                ssrc: 2193698865\l    timestamp-offset: 3937905290\l       seqnum-offset: 37771\l          clock-base: 3921728476\l         seqnum-base: 60012\l"]
+        rtpsession0_0x7f42ddbac0a0_send_rtp_src_0x7f42ddbb2340 -> _proxypad4_0x7f42dd51f030 [label="application/x-rtp\l               media: audio\l          clock-rate: 8000\l       encoding-name: PCMU\l             payload: 0\l  farsight-send-profile: \"audioconvert\\ \\!\\ a... \"\l                ssrc: 2193698865\l    timestamp-offset: 3937905290\l       seqnum-offset: 37771\l          clock-base: 3921728476\l         seqnum-base: 60012\l"]
+        rtpsession0_0x7f42ddbac0a0_send_rtcp_src_0x7f42ddbb29d0 -> _proxypad5_0x7f42dd51f270 [label="application/x-rtcp\l"]
+      }
+
+      rtpbin0_0x7f42dcebc550_send_rtp_src_1_0x7f42ddba8510 -> send_rtp_tee_1_0x7f42dd18d650_sink_0x7f42ddbb2570 [label="application/x-rtp\l               media: audio\l          clock-rate: 8000\l       encoding-name: PCMU\l             payload: 0\l  farsight-send-profile: \"audioconvert\\ \\!\\ a... \"\l                ssrc: 2193698865\l    timestamp-offset: 3937905290\l       seqnum-offset: 37771\l          clock-base: 3921728476\l         seqnum-base: 60012\l"]
+      rtpbin0_0x7f42dcebc550_send_rtcp_src_1_0x7f42ddba8770 -> send_rtcp_tee_1_0x7f42dd18d790_sink_0x7f42ddbb27a0 [label="application/x-rtcp\l"]
+      rtpbin0_0x7f42dcebc550_recv_rtp_src_1_1601238786_0_0x7f4238040a30 -> input_recv_valve_1_1601238786_0_0x7f42ddc40860_sink_0x7f422000f6b0 [label="application/x-rtp\l       encoding-name: PCMU\l          clock-rate: 8000\l               media: audio\l             payload: 0\l  farsight-send-profile: \"audioconvert\\ \\!\\ a... \"\l"]
+    }
+
+    fsrtpconference0_0x7f42dcebc340_src_1_1601238786_0_0x7f4238041150 -> liveadder0_0x7f421801c110_sink_0_0x7f4218030100 [label="audio/x-raw\l              format: S16LE\l              layout: interleaved\l                rate: 8000\l            channels: 1\l"]
+  }
+
+}
