@@ -6,6 +6,10 @@
 * **mob** mirrors [upstream development branch](http://repo.or.cz/w/siplcs.git?a=shortlog;h=mob)
 * **fixer** Sipe stable releases are in this branch (not of much concern to us)
 * **xhaakon-staging** development branch of Jakub Adam; unstable, frequent forced pushes; use with caution
+* **launchpad** _mob_ + additional patches for Sipe to build with libpurple 3. This is a branch from which builds on Launchpad are made. I future, this branch should vanish and builds should be done directly from _mob_
+
+**[sipe-pkg](https://github.com/tieto/sipe-pkg)**
+* **master** Debian packaging for Sipe used by Launchpad
 
 **[pidgin](https://github.com/tieto/pidgin)**
 * **default** mirrors upstream Pidgin 3.x development mercurial branch from http://hg.pidgin.im/pidgin/main/ (stable Pidgin 3.0 hasn't been released yet)
@@ -22,13 +26,14 @@
 
 Builds are maintained by [sipe-collab](https://launchpad.net/~sipe-collab) team. Ask for membership in order to gain access.
 
-The only build recipe we have so far is for [compiling Pidgin 3 packages](https://code.launchpad.net/~sipe-collab/+recipe/sipe-collab-daily) for Ubuntu 13.10 and 14.04. It's set up as a daily auto build, however this doesn't work for some reason unknown, and thus one has to trigger it manually from time to time.
+Build recipes we have for Ubuntu 13.10 and 14.04:
+
+* [Pidgin 3](https://code.launchpad.net/~sipe-collab/+recipe/sipe-collab-daily-pidgin) set up as a daily auto build, however this doesn't work for some reason unknown, and thus one has to trigger it manually from time to time.
+* [Sipe](https://code.launchpad.net/~sipe-collab/+recipe/sipe-collab-daily-sipe) (daily build)
 
 Anyone may install the created packages from following PPAs:
 
 * for 14.04: `deb http://ppa.launchpad.net/sipe-collab/ppa/ubuntu trusty main`
 * for 13.10: `deb http://ppa.launchpad.net/sipe-collab/ppa/ubuntu saucy main`
-
-pidgin-sipe build is TODO.
 
 Builds for libnice, Farstream, etc. will be created when features we're missing are implemented there.
