@@ -1,3 +1,20 @@
+### 2016-02-17
+* Two new patches for libnice that should address the relay issue (already in [PPA](https://launchpad.net/~sipe-collab/+archive/ubuntu/ppa)):
+	- https://phabricator.freedesktop.org/D785
+	- https://phabricator.freedesktop.org/D786
+
+  Four lines of code worth of day and a half debugging.
+
+  Pinged Ove to also re-test his screen sharing issue as it might be because of this bug.
+
+* Tested call, filetransfer, and appshare with aforementioned changes. Tried scenario with Pidgin accessing Lync behind an Edge Server from the internet.
+	- Establishing connection through relay server seems reliable
+	- Sharing my desktop is somewhat laggy, Pidgin uses over 100% CPU at times
+	- Couldn't establish a call to the Lync Test Call Bot from then internet. Data flow is unobstructed because I can hear the bot and my record being played back, but libnice doesn't signal established connection and Sipe times out the call after 30 s. Works inside corporate network, same as pc2pc calls from the internet. Strange.
+	- Experienced libnice segfault in nice_socket_is_reliable(). Similar issue is [reported](https://phabricator.freedesktop.org/T3452) and has a comment from Philip Withnall (libnice upstream) how to fix, but the ticket has been stale since November. Seems I shall step in and finish the work.
+
+* Rebased our Sipe patches on top of current Sipe upstream
+
 ### 2016-02-16
 * Trying to figure out the missing relay candidate issue knees deep in libnice. It seems libnice doesn't take into account that there can be multiple allocate requests to the same TURN server (for instance when you have multiple local host IPs - and if you use VPN or have some virtual machines you most probably have). As soon as first relay candidate pair is discovered, further allocate responses start being treated as having RFC4571 framing, their headers get removed and thus they are not recognized and thrown off.
 
