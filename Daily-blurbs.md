@@ -1,3 +1,10 @@
+### 2016-02-18
+* Worked on replacing xfreerdp with remmina in order to get a nice scaling and scrolling desktop view
+	- deployed in PPA
+	- works in 15.04, but in 14.04 I've seen only black screen. Pinged Ove to re-test in his 14.04. We might need a fallback mechanism to xfreerdp for ancient distros.
+* Discussed with Niklas about application sharing, XMPP and Jingle.
+* I should have a look at https://github.com/bmiklautz/debian-freerdp2 which is going to be the next official freerdp in Debian anc check if it ain't broken.
+
 ### 2016-02-17
 * Two new patches for libnice that should address the relay issue (already in [PPA](https://launchpad.net/~sipe-collab/+archive/ubuntu/ppa)):
 	- https://phabricator.freedesktop.org/D785
