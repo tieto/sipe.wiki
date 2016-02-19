@@ -1,3 +1,10 @@
+### 2016-02-19
+* Tested desktop sharing using Remmina with Ove
+
+  There's a bug in Remmina which crops the contents of large desktops to the size of your screen (the rest of the image is visible only as black border on the right and the bottom). Fix exists upstream and there is PPA with prebuilt packages, so if you have this issue, `sudo add-apt-repository ppa:remmina-ppa-team/remmina-next` and install remmina and remmina-plugin-rdp from there (for us it worked everywhere, even in a VM). I'm going to copy the packages to sipe-collab and make pidgin-sipe depend on them so that patched remmina is installed by default.
+
+  Found and fixed Sipe crash when huge amounts of data are being poured from Sipe to the RDP client.
+
 ### 2016-02-18
 * Worked on replacing xfreerdp with remmina in order to get a nice scaling and scrolling desktop view
 	- deployed in PPA
