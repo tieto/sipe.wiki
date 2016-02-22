@@ -1,5 +1,12 @@
+### 2016-02-22
+* Copied remmina-next packages into sipe-collab PPA
+     - except version for Ubuntu Vivid which I'll have to rebuild because it's not available in remmina-next.
+* Analysis and development of fixes for failed assertion in [Issue #19](https://github.com/tieto/sipe/issues/19#issuecomment-186200461)
+     - to be tested and deployed tomorrow.
+* Ove is testing 14.04 installation of Sipe + Remmina from sipe-collab.
+
 ### 2016-02-19
-* Tested desktop sharing using Remmina with Ove
+* Tested desktop sharing using Remmina with Ove into 14.04.
 
   There's a bug in Remmina which crops the contents of large desktops to the size of your screen (the rest of the image is visible only as black border on the right and the bottom). Fix exists upstream and there is PPA with prebuilt packages, so if you have this issue, `sudo add-apt-repository ppa:remmina-ppa-team/remmina-next` and install remmina and remmina-plugin-rdp from there (for us it worked everywhere, even in a VM). I'm going to copy the packages to sipe-collab and make pidgin-sipe depend on them so that patched remmina is installed by default.
 
