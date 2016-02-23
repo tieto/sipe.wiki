@@ -1,3 +1,12 @@
+### 2016-02-23
+
+* Checked preliminary [FreeRDP 2.0 Debian package](https://github.com/bmiklautz/debian-freerdp2) by Miklautz
+	- Pull requests fixing some discovered problems:
+		- https://github.com/bmiklautz/debian-freerdp2/pull/1
+		- https://github.com/bmiklautz/debian-freerdp2/pull/2
+	- Turns out upstream has [decoupled shadow server core from subsystem implementations](https://github.com/FreeRDP/FreeRDP/pull/2871), unwittingly preventing us from linking libsipe.so to libfreerdp-shadow.so, because  required symbol X11_ShadowSubsystemEntry has moved directly into freerdp-shadow-cli binary. Thus, I have created a [pull request](https://github.com/FreeRDP/FreeRDP/pull/3150) asking to create a subsystem library we could link to.
+	- Update of FreeRDP packages in PPA is still in progress.
+
 ### 2016-02-22
 * Copied remmina-next packages into sipe-collab PPA
      - except version for Ubuntu Vivid which I'll have to rebuild because it's not available in remmina-next.
