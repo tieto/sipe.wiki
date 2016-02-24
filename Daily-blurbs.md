@@ -1,3 +1,12 @@
+### 2016-02-24
+
+* Finished FreeRDP2 transition in sipe-collab PPA, fixed dependency issues between packages on update.
+	- Sipe & Remmina now use a single set of FreeRDP libraries and we build our own Remmina (from the source code of [remmina-next](https://code.launchpad.net/~remmina-ppa-team/remmina-ppa/remmina-next)).
+* Proposal for the separate FreeRDP shadow subsystem library [PR #3150](https://github.com/FreeRDP/FreeRDP/pull/3150) was merged upstream. pkg-config and header file changes are still being discussed.
+* Fixed Pidgin UI freeze during desktop shares introduced in one of the recent commits
+	- Rick still reports some problems, might show only during multiuser conferences. I'll have to test myself.
+* Sync with Niklas.
+
 ### 2016-02-23
 
 * Checked preliminary [FreeRDP 2.0 Debian package](https://github.com/bmiklautz/debian-freerdp2) by Miklautz
