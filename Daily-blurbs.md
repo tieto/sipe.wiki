@@ -1,3 +1,10 @@
+### 2016-02-25
+
+* Fixed occasional assert failure when opening remote desktop share.
+	- Patches are eligible and prepared for Sipe upstream inclusion after a bit of testing in the PPA.
+* Attempted to reproduce [Rick's Pidgin UI hang](https://github.com/tieto/sipe/issues/19#issuecomment-187872323) during audio+appshare conference call, but still to no avail. More logs requested.
+* Synchronized freerdp2 PPA packages with updates from Bernhard.
+
 ### 2016-02-24
 
 * Finished FreeRDP2 transition in sipe-collab PPA, fixed dependency issues between packages on update.
