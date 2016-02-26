@@ -1,3 +1,11 @@
+### 2016-02-26
+
+* Analysis of hang and 100% CPU utilization on Pidgin shutdown
+	- Gnome keyring plugin, which fails to initialize, is the culprit.
+	- This buggy plugin subsequently exposes another bug in libpurple plugin system which sends Pidgin into infinite loop in `purple_plugin_unload()` when there's some plugin in failed state.
+	- Design of the fix is in progress. PPA has a preliminary workaround applied, but it still doesn't handle the situation when Gnome keyring is installed and not enabled.
+* Moving to an office on a different floor (2 hours).
+
 ### 2016-02-25
 
 * Fixed occasional assert failure when opening remote desktop share.
