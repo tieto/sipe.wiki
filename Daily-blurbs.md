@@ -1,3 +1,15 @@
+### 2016-02-29
+
+* Pidgin pull requests:
+	- [Pidgin hang on shutdown](https://bitbucket.org/pidgin/main/pull-requests/21)
+	- [GNOME Keyring initialization failure](https://bitbucket.org/pidgin/main/pull-requests/22)
+
+  Fixes are deployed in the PPA. Since GNOME Keyring integration is working now, users are advised to switch to this password store instead of Pidgin internal storage, which saves plaintext secrets in `~/.purple`. See Pidgin settings in Tools > Preferences > Password Storage.
+
+* Analysis of conference connection failure due to invalid meeting link sent by Ove
+
+  Turns out HTML document Sipe downloads from the Lync meeting URL not always contains required focus URI and Stefan has removed the fallback method which used to guess the focus URI from meeting URL, because it could fail with an error message which was unhelpful to the user. Still, it seems we may be able to download HTML from URL stored in `domainOwnerJoinLauncherUrl` JavaScript variable in the original document and find focus URI there. Implementation of the corresponding changes is in progress.
+
 ### 2016-02-26
 
 * Analysis of hang and 100% CPU utilization on Pidgin shutdown
