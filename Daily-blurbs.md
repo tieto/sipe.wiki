@@ -1,3 +1,11 @@
+### 2016-03-01
+
+* Fixed Ove's bug where it wasn't possible to connect to a conference call using a meeting link:
+	- [conf: factor out extract_uri_from_html()](https://github.com/tieto/sipe/commit/6ecba186cc2dc96f801a41f82be8e7ff8e79aa61)
+	- [conf: improve Lync focus URI search](https://github.com/tieto/sipe/commit/67b9a96d8fe969863845bb7d468cab657e99a5df)
+
+* Updated official Debian pidgin-sipe package to 1.20.1; [waiting for sponsored upload](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=816367)
+
 ### 2016-02-29
 
 * Pidgin pull requests:
