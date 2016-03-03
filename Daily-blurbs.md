@@ -1,3 +1,13 @@
+### 2016-03-03
+* Analyzing problem with audio connectivity to conferencing server in both inter- and intra-net
+	- libnice behaving strangely again, RTP and RTCP components picking different routes; debugging and packet sniffing whole day
+	- so far without conclusive result, will continue tomorrow.
+
+### 2016-03-02
+
+* Reviewed Bernhard's Freerdp2 Debian package; small fixes contributed as pull requests; complete FreeRDP update in PPA.
+* Struggle with scheduling conference on customer server, wild test of a meeting across federated Lync environments, many crashes.
+
 ### 2016-03-01
 
 * Fixed Ove's bug where it wasn't possible to connect to a conference call using a meeting link:
