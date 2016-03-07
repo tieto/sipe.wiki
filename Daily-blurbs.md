@@ -1,3 +1,19 @@
+### 2016-03-07
+
+* Re-iterate recent libnice patches with upstream maintainers
+	- unfortunately how they modified my change doesn't fix the problem at all
+	- I commented with even more thorough explanation, hopefully we'll finally come to an understanding this time
+	- https://phabricator.freedesktop.org/D785
+
+* Continued analysing Ove's conference disconnection problem from earlier
+	- not much can be googled about ms-diagnostics-public: 31;reason="Call terminated on a mid-call media failure where one endpoint is of unknown type", happens sometimes with 3rd party media hardware but no solution was ever found but replacing that gadget.
+	- Possible causes:
+		- libnice writing garbage into output data stream (STUN message mixed into RDP data?)
+		- libnice incorrectly extracting incoming RDP data from network frames (truncate/add extra bytes)
+		- FreeRDP bug (likely not, protocol error would show in remmina log and our RDP client would disconnect first, which isn't the case)
+		- RTCP messages not being sent?
+		- probably has something to do with the fact TURN relays are involved (host-host connections don't disconnect like this).
+
 ### 2016-03-03
 * Analyzing problem with audio connectivity to conferencing server in both inter- and intra-net
 	- libnice behaving strangely again, RTP and RTCP components picking different routes; debugging and packet sniffing whole day
