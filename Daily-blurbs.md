@@ -1,3 +1,14 @@
+### 2016-03-08
+
+* libnice
+	- fix NULL dereference in nice_socket_is_base_of() and nice_socket_is_reliable()
+	- responded to upstream review of https://phabricator.freedesktop.org/D785
+* Again looking at "appshare terminated with ms-diagnostics-public: 31"
+	- found out it's possible to trigger the response by stopping Pidgin in debugger for a couple of seconds while remote desktop is being displayed, so the meaning of the message isn't probably anything more elaborate than "generic timeout"
+	- Wireshark dump shows TCP connection is kept in established state all the time, Pidgin closes it with FIN only after BYE with "ms-diagnostic 31" is received from Lync server
+	- conferencing server simply stops sending us RDP data at some point with no apparent reason; we still can send data to server through the open connection
+	- TURN messages and TCP framing of RDP data looks correct, no noticeable data corruption during transfer which could cause that server stops talking to us
+
 ### 2016-03-07
 
 * Re-iterate recent libnice patches with upstream maintainers
