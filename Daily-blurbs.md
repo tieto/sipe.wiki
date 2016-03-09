@@ -1,3 +1,10 @@
+### 2016-03-09
+* Debugging conference desktop disconnects with Ove
+
+  I think we've narrowed down the possible culprit to MS AV relay server. Pidgin connects to relay (usually port 443) and requests allocation of a port on that server which other parties then can use to communicate with our client. Conferencing server correctly discovers the route through the relay and starts using it for sending and receiving RDP data, however it seems the relay shortly after that shuts down the port we have allocated, making it seem to us that we're still connected and able to send data, but no RDP traffic is coming.
+
+  This behavior probably applies only to certain versions of relay server software. We've tried some servers that are available in our companies and some are reliable and never drop the connection, whereas other would always disconnect us after a short while. There must be some new properties in MS-TURN protocol we're not using in Sipe which affect the lifetime of allocated server port. [\[MS-TURN\]](https://msdn.microsoft.com/en-us/library/dd905469%28v=office.12%29.aspx) describes some attributes I'm going to experiment with tomorrow, before finally moving to video.
+
 ### 2016-03-08
 
 * libnice
