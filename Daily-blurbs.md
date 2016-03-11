@@ -1,4 +1,17 @@
+### 2016-03-11
+
+* Incoming video
+	- assessment of Farstream and GStreamer source codes in order to find the best way to implement Video Source Request from [\[MS-RTP\]](https://msdn.microsoft.com/en-us/library/hh659630%28v=office.12%29.aspx). We'll subclass [FsRtpConference](https://www.freedesktop.org/software/farstream/apidoc/farstream-plugins/FsRtpConference.html) and connect to "on-sending-rtcp" signal of its internal RTP sessions. Inside the handler we can append extra application-specific RTCP messages.
+	- preparations for Farstream update in the PPA once VSR is implemented.
+
+### 2016-03-10
+
+* Conference disconnections when traffic is routed via TURN relay
+
+  Implemented couple of missing MS-TURN attributes in libnice, but to no avail. We found out the issue is not specific to application sharing and shows also during file transfers through a relay. This will allow us to capture network traffic from both sending and receiving side and its comparison may give us more clues as to what's wrong. Giving up for now and focusing on video; investigation will continue sometime next week.
+
 ### 2016-03-09
+
 * Debugging conference desktop disconnects with Ove
 
   I think we've narrowed down the possible culprit to MS AV relay server. Pidgin connects to relay (usually port 443) and requests allocation of a port on that server which other parties then can use to communicate with our client. Conferencing server correctly discovers the route through the relay and starts using it for sending and receiving RDP data, however it seems the relay shortly after that shuts down the port we have allocated, making it seem to us that we're still connected and able to send data, but no RDP traffic is coming.
