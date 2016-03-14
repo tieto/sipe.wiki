@@ -1,3 +1,12 @@
+### 2016-03-14
+
+* Incoming video - implementing MS-RTP Video Source Request (continuation)
+* Trouble attaching host USB webcam into QEMU (libvirt) Windows 7 guest
+
+  Solution:
+	- VM USB controller model must be USB3
+	- in the VM install [this driver](http://www.dell.com/support/home/us/en/19/Drivers/DriversDetails?driverId=36X7D)
+
 ### 2016-03-11
 
 * Incoming video
