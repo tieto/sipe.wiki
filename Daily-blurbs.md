@@ -1,3 +1,8 @@
+### 2016-03-15
+
+* Implemented MS-RTP VSR. Sipe sends the request and Lync starts sending video.
+* Trouble with capability negotiation on codec bin pads; Pidgin GStreamer pipeline hangs; needs more investigation.
+
 ### 2016-03-14
 
 * Incoming video - implementing MS-RTP Video Source Request (continuation)
