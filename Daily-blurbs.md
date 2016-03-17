@@ -1,3 +1,9 @@
+### 2016-03-16 and 17
+
+* Fix XVideo rendering in Pidgin 3
+
+  In order to enable client shadow decorations, GtkDialog from GTK+ 3.0 uses ARGB visual which by default gets inherited by its child widgets. XVideo adaptors on the other hand often support just depth 24 and rendering video through xvimagesink onto a widget inside a GtkDialog then results in no visible output. The patch ensures the default system visual of the drawing area doesn't get overridden by the widget's parent.
+
 ### 2016-03-15
 
 * Implemented MS-RTP VSR. Sipe sends the request and Lync starts sending video.
