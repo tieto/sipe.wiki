@@ -1,3 +1,23 @@
+## 2016-03-21
+
+* Big update of PPA
+	- Farstream
+	- GPlugin
+	- FreeRDP
+
+  I have dropped patches which where applied upstream from their respective packages.
+
+* Initial support for incoming video is now available in PPA Sipe.
+	- absolutely needs the latest Farstream
+	- only PC2PC calls were tested and supported so far.
+	- picture quality is not stellar, but seems on par with Lync peer to peer video
+	- there are still pending issues with Pidgin media pipeline. I had to remove several elements that were causing the media flow to hang, but I don't undertand why they started causing trouble.
+	- OpenGL and VA-API outputs don't work very well; set "X Window System" or "X Window System (Xv)" in Voice/Video Pidgin preferences instead
+
+* Pidgin upstream
+	- [Re-enable ximagesink and xvimagesink video outputs](https://bitbucket.org/xhaakon/pidgin/commits/eacd3d5842fcf7f787fe0cab31f1e248c63a6b8c?at=default)
+	- [Add videoconvert into test video pipeline](https://bitbucket.org/xhaakon/pidgin/commits/7ae670e19fb43902ed1f04f63e9a1512a15ff4a9?at=default)
+
 ### 2016-03-18
 
 * Sipe upstream
