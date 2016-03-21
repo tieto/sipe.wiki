@@ -1,3 +1,14 @@
+### 2016-03-18
+
+* Sipe upstream
+	- [mime: fix parsing long multipart messages](http://repo.or.cz/siplcs.git/commit/8398ad0977532b2cf1949f1fb2cee54b148ea432)
+
+* Pidgin upstream
+	- [Factor out video widget creation into pidgin_create_video_widget()](https://hg.pidgin.im/pidgin/main/rev/e498a88e7c00)
+	- [Fix XVideo rendering into GTK+ 3.0 GtkDialog](https://hg.pidgin.im/pidgin/main/rev/92bff33e5d0d)
+
+* Debugging and cleanup of incoming video support in Sipe
+
 ### 2016-03-16 and 17
 
 * Fix XVideo rendering in Pidgin 3
