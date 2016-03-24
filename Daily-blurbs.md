@@ -1,3 +1,19 @@
+## 2016-03-25 and 28
+
+* Public holiday.
+
+## 2016-03-22 to 24
+
+* What we know about the TURN (Edge Server) data disconnections
+	- it most probably has to do with bandwidth limitations imposed on the relay connections
+	- only some relays actively drop the connections that overuse the bandwidth; if more servers are available in a single Lync deployment, it may be possible for the users to work around the issue by redirecting their traffic only to those that don't do the data accounting (a line in /etc/hosts may be enough, will have to test this in our network once Niklas creates a test conference in the federated company environ.)
+	- by a combination of a value of BANDWIDTH parameter in TURN allocate request and active limiting of traffic on the Sipe client by means of token bucket algorithm I was able to get outgoing file transfer up to ~250KiB/s which seems to be similar to what speeds Lync client is able to achieve through the same relay. Application sharing is still a problem though, I think mainly because the sharing quality is set too high and thus also more bandwidth is needed. By simple fiddling with the settings I so far wasn't able to make FreeRDP use lower data rate.
+
+* What can be done
+	- extend libnice with a proper implementation of some algorithm for control of the traffic flow (token bucket, ...); this should allow file transfers through relays
+	- expose BANDWIDTH parameter from TURN allocate response in libnice, farstream and Pidgin API so that the application is notified when TURN server wants to impose some bandwidth usage restrictions on the connection; we want to switch the token bucket algorithm on only when it's necessary, not during e.g. pc2pc desktop sharing.
+	- no fix for desktop sharing is readily available so far. Users might be able to route their media traffic to a different server (needs testing).
+
 ## 2016-03-21
 
 * Big update of PPA
