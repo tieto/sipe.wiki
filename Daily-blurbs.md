@@ -1,3 +1,7 @@
+## 2016-03-30
+
+* Implementing [peer info exchange RTCP extension from MS-RTP](https://msdn.microsoft.com/en-us/library/gg132443%28v=office.12%29.aspx) discovered in Wireshark dumps. Sending that piece of information in our sender reports should order remote participants (like incoming RDP session) to use less bandwidth in order to comply with limitations on our relay-allocated TCP port.
+
 ## 2016-03-25 and 28
 
 * Public holiday.
