@@ -1,3 +1,9 @@
+## 2016-04-04
+
+* Replied on review of my older [libnice patch](https://phabricator.freedesktop.org/D785), some minor refactoring was needed.
+* Got in touch with company's responsible Lync support team, described our TURN problem. Somebody will look into the server logs.
+* Was preparing outgoing FT Sipe patches for upstream inclusion.
+
 ## 2016-03-30
 
 * Implementing [peer info exchange RTCP extension from MS-RTP](https://msdn.microsoft.com/en-us/library/gg132443%28v=office.12%29.aspx) discovered in Wireshark dumps. Sending that piece of information in our sender reports should order remote participants (like incoming RDP session) to use less bandwidth in order to comply with limitations on our relay-allocated TCP port.
