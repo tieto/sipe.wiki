@@ -1,3 +1,12 @@
+## 2016-04-11
+
+* Pidgin upstream
+	- [Fix purple_xfer_write() during do_transfer()](https://bitbucket.org/pidgin/main/pull-requests/37)
+	- [Fix jabber password dialog infinite loop with SASL](https://bitbucket.org/pidgin/main/pull-requests/36)
+* libnice upstream
+	- [tcp-bsd: fix potential crashes after socket close](https://phabricator.freedesktop.org/D903)
+* investigating issue with video rendering using glimagesink picked through autovideosink which causes weird behavior when Pidgin is running in QEMU VM.
+
 ## 2016-04-04
 
 * Replied on review of my older [libnice patch](https://phabricator.freedesktop.org/D785), some minor refactoring was needed.
