@@ -1,3 +1,10 @@
+## 2016-04-12
+
+* Fixed problem from yesterday with glimagesink always creating new output window
+	- GStreamer upstream ticket https://bugzilla.gnome.org/show_bug.cgi?id=764947
+	- deployed in PPA; should improve experience when running Sipe in a VM
+* Began looking into output video quality issues and how to remove workarounds in Pidgin's media pipeline.
+
 ## 2016-04-11
 
 * Pidgin upstream
