@@ -1,10 +1,12 @@
 In order to make it possible to fix issues, debug logs are of great importance. 
 
-There are two different scenarios that requires two different ways to extract logs:
+There are two different scenarios that require two different ways to extract logs:
 
 1. The first one is when Pidgin crashes completely (What is called a **segfault**). 
 
 2. The second one is when Pidgin does not crash, but a certain feature that _should_ work simply does not. That could be screen sharing, voice, conferencing, ...
+
+This howto expects you are using `pidgin-sipe` installed from [sipe-collab PPA](https://launchpad.net/~sipe-collab/+archive/ubuntu/ppa).
 
 ## How to debug a crash (Segfault)
 
@@ -45,11 +47,44 @@ You start Pidgin with:
     done.
     (gdb) run
 
-Now Pidgin will start as normal, and you try to reproduce the crash. After the crash you return to the gdb prompt and write "bt" as in "Back Trace".
+Now Pidgin will start as normal, and you try to reproduce the crash. After the crash you return to the gdb prompt and write `bt full` (bt as in "Back Trace").
 
-    (gdb) bt
+    (gdb) bt full
 
-GDB will print out the code block where the crash occurred. Make a copy of this output, create an issue in the tracker and attach the log. It is also helpful if you describe what steps you did to reproduce the crash.
+GDB will print out the sequence of function calls which led to the crash. A sample backtrace would look like this:
+
+```
+#0  0x00007fffd717f234 in sipe_media_call_new (sipe_private=0x555556730d10, with=0x55555677bae0 "sip:Lyncpool.company.com@company.com;gruu;opaque=srvr:Microsoft.Rtc.Applications.TestBot:D7WqcwEvxVOWIrwKL4p7eAAA", msg=0x0, ice_version=SIPE_ICE_RFC_5245, flags=(unknown: 0)) at /home/haakon/ws/sipe/sipe/src/core/sipe-media.c:981
+        call_private = 0x0
+        session = 0x555555d02810
+        dialog = 0x0
+        cname = 0x7fffffffaed0 " \257\377\377\377\177"
+#1  0x00007fffd717f92d in sipe_media_initiate_call (sipe_private=0x555556730d10, with=0x55555677bae0 "sip:Lyncpool.company.com@company.com;gruu;opaque=srvr:Microsoft.Rtc.Applications.TestBot:D7WqcwEvxVOWIrwKL4p7eAAA", ice_version=SIPE_ICE_RFC_5245, with_video=0) at /home/haakon/ws/sipe/sipe/src/core/sipe-media.c:1194
+        call_private = 0x1
+#2  0x00007fffd717fa57 in sipe_core_media_initiate_call (sipe_public=0x555556730d10, with=0x55555677bae0 "sip:Lyncpool.company.com@company.com;gruu;opaque=srvr:Microsoft.Rtc.Applications.TestBot:D7WqcwEvxVOWIrwKL4p7eAAA", with_video=0) at /home/haakon/ws/sipe/sipe/src/core/sipe-media.c:1229
+#3  0x00007fffd717fe97 in sipe_core_media_test_call (sipe_public=0x555556730d10) at /home/haakon/ws/sipe/sipe/src/core/sipe-media.c:1368
+        sipe_private = 0x555556730d10
+#4  0x00007fffd713c211 in sipe_purple_test_call (action=0x555556770b20) at /home/haakon/ws/sipe/sipe/src/purple/purple-plugin-common.c:751
+        gc = 0x5555567391f0 [PurpleConnection]
+#5  0x00007ffff7b0cf1c in protocol_act (obj=0x5555566e5770 [GtkMenuItem], pam=0x555556770b20) at gtkblist.c:8007
+#9  0x00007fffeff1408f in <emit signal ??? on instance 0x5555566e5770 [GtkMenuItem]> (instance=instance@entry=0x5555566e5770, signal_id=<optimized out>, detail=detail@entry=0) at /build/glib2.0-2CrUwg/glib2.0-2.48.0/./gobject/gsignal.c:3441
+#10 0x00007ffff1e1944e in gtk_widget_activate (widget=widget@entry=0x5555566e5770 [GtkMenuItem]) at /build/gtk+3.0-fILMXm/gtk+3.0-3.18.9/./gtk/gtkwidget.c:7725
+#11 0x00007ffff1cf70e6 in gtk_menu_shell_activate_item (menu_shell=0x55555676a230 [GtkMenu], menu_item=0x5555566e5770 [GtkMenuItem], force_deactivate=<optimized out>) at /build/gtk+3.0-fILMXm/gtk+3.0-3.18.9/./gtk/gtkmenushell.c:1376
+        slist = <optimized out>
+        shells = 0x555555dd2d60
+        deactivate = <optimized out>
+        __func__ = "gtk_menu_shell_activate_item"
+#12 0x00007ffff1cf7414 in gtk_menu_shell_button_release (widget=0x55555676a230 [GtkMenu], event=<optimized out>) at /build/gtk+3.0-fILMXm/gtk+3.0-3.18.9/./gtk/gtkmenushell.c:788
+        submenu = 0x0
+        menu_item = 0x5555566e5770 [GtkMenuItem]
+        deactivate = 1
+        menu_shell = 0x55555676a230 [GtkMenu]
+        priv = 0x55555676a0f0
+
+--- output cut for brevity ---
+```
+
+Make a copy of this output, create an issue in [our tracker](https://github.com/tieto/sipe/issues) and attach the log. It is also helpful if you describe what steps you did to reproduce the crash.
 
 ## How to debug a malfunction in a feature that should work
 
