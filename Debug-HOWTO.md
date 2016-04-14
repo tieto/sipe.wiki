@@ -37,7 +37,12 @@ Now you are able to run Pidgin from gdb. Start gdb with:
 
 You start Pidgin with:
 
+
     (gdb) file pidgin.orig
+    Reading symbols from pidgin.orig...warning: the debug information found in "/usr/bin/pidgin" does not match 
+    "/usr/bin/pidgin.orig" (CRC mismatch).
+    Reading symbols from /usr/lib/debug//usr/bin/pidgin...done.
+    done.
     (gdb) run
 
 Now Pidgin will start as normal, and you try to reproduce the crash. After the crash you return to the gdb prompt and write "bt" as in "Back Trace".
@@ -45,3 +50,11 @@ Now Pidgin will start as normal, and you try to reproduce the crash. After the c
     (gdb) bt
 
 GDB will print out the code block where the crash occurred. Make a copy of this output, create an issue in the tracker and attach the log. It is also helpful if you describe what steps you did to reproduce the crash.
+
+## How to debug a malfunctional in a feature that should work
+
+When something does not work as expected, but Pidgin does not crash. You can use Pidgin's debug-feature to create a log. You start Pidgin from the command-prompt with:
+
+> GST_DEBUG=3 pidgin --debug | tee ~/pidgin.log
+
+Now Pidgin will start, and you will see the debug-output on the screen. The debug is also simultaneously saved to the file pidgin.log that you find in your home directory. Now reproduce the error, create an issue in the tracker here on github and attach the log. If the log should contain sensible information that you don't want to make public, tell us so and you can mail us directly.
