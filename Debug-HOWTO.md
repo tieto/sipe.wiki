@@ -51,7 +51,7 @@ Now Pidgin will start as normal, and you try to reproduce the crash. After the c
 
 GDB will print out the code block where the crash occurred. Make a copy of this output, create an issue in the tracker and attach the log. It is also helpful if you describe what steps you did to reproduce the crash.
 
-## How to debug a malfunctional in a feature that should work
+## How to debug a malfunction in a feature that should work
 
 When something does not work as expected, but Pidgin does not crash. You can use Pidgin's debug-feature to create a log. You start Pidgin from the command-prompt with:
 
