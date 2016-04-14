@@ -90,6 +90,35 @@ Make a copy of this output, create an issue in [our tracker](https://github.com/
 
 When something does not work as expected, but Pidgin does not crash. You can use Pidgin's debug-feature to create a log. You start Pidgin from the command-prompt with:
 
-> GST_DEBUG=3 pidgin --debug | tee ~/pidgin.log
+> GST_DEBUG=3 pidgin --debug |& tee ~/pidgin.log
 
-Now Pidgin will start, and you will see the debug-output on the screen. The debug is also simultaneously saved to the file pidgin.log that you find in your home directory. Now reproduce the error, create an issue in the tracker here on github and attach the log. If the log should contain sensible information that you don't want to make public, tell us so and you can mail us directly.
+Or if you want even greater log verbosity:
+
+> GST_DEBUG=3 G_MESSAGES_DEBUG=all NICE_DEBUG=all,libnice-nice-verbose pidgin --debug |& tee ~/pidgin.log
+
+Now Pidgin will start, and you will see the debug-output on the screen. The debug is also simultaneously saved to the file pidgin.log that you find in your home directory. Now reproduce the error, create an issue in [the tracker](https://github.com/tieto/sipe/issues) here on github and attach the log with a description of the problem you have found. If your log should contain sensible information that you don't want to make public, ask us for an email you can send it to.
+
+It is also useful for us to know which version of pidgin-sipe and related libraries you have installed so please add the output of the following command to your problem description:
+
+> dpkg --list | grep -e sipe -e pidgin -e farstream -e remmina -e nice -e freerdp
+
+```
+ii  gstreamer1.0-nice:amd64                       0.1.13+sipe+collab-201603090603+2222~ubuntu16.04.1                amd64        ICE library (GStreamer plugin)
+ii  gstreamer1.0-plugins-bad:amd64                1.8.0-1ubuntu1+sipe1                                              amd64        GStreamer plugins from the "bad" set
+ii  gstreamer1.0-plugins-bad-faad:amd64           1.8.0-1ubuntu1+sipe1                                              amd64        GStreamer faad plugin from the "bad" set
+ii  gstreamer1.0-plugins-bad-videoparsers:amd64   1.8.0-1ubuntu1+sipe1                                              amd64        GStreamer videoparsers plugin from the "bad" set
+ii  libfarstream-0.2-5:amd64                      0.2.8+sipe+collab-0.3009+201604112102~ubuntu16.04.1               amd64        Audio/Video communications framework: core library
+ii  libfreerdp-client2:amd64                      2.0.0~git20160317.1.75ae3f5+dfsg1-0~201603221017~23~ubuntu16.04.1 amd64        Free Remote Desktop Protocol library (client library)
+ii  libfreerdp-server2:amd64                      2.0.0~git20160317.1.75ae3f5+dfsg1-0~201603221017~23~ubuntu16.04.1 amd64        Free Remote Desktop Protocol library (server library)
+ii  libfreerdp-shadow2:amd64                      2.0.0~git20160317.1.75ae3f5+dfsg1-0~201603221017~23~ubuntu16.04.1 amd64        FreeRDP Remote Desktop Protocol shadow libraries
+ii  libfreerdp2:amd64                             2.0.0~git20160317.1.75ae3f5+dfsg1-0~201603221017~23~ubuntu16.04.1 amd64        Free Remote Desktop Protocol library (core library)
+ii  libgstreamer-plugins-bad1.0-0:amd64           1.8.0-1ubuntu1+sipe1                                              amd64        GStreamer development files for libraries from the "bad" set
+ii  libnice10:amd64                               0.1.13+sipe+collab-201603090603+2222~ubuntu16.04.1                amd64        ICE library (shared library)
+ii  pidgin                                        1:3.0.0~collab-0.20620+201604121002~ubuntu16.04.1                 amd64        graphical multi-protocol instant messaging client for X
+ii  pidgin-data                                   1:3.0.0~collab-0.20620+201604121002~ubuntu16.04.1                 all          multi-protocol instant messaging client - data files
+ii  pidgin-sipe                                   1.20.1+collab-201604110746+3194~ubuntu16.04.1                     amd64        Pidgin plugin for MS Office Communicator and MS Lync
+ii  remmina                                       1.1.2-sipe+201604051419+next+852~ubuntu16.04.1                    amd64        remote desktop client for GNOME desktop environment
+ii  remmina-common                                1.1.2-sipe+201604051419+next+852~ubuntu16.04.1                    all          common files for remmina remote desktop client
+ii  remmina-plugin-rdp                            1.1.2-sipe+201604051419+next+852~ubuntu16.04.1                    amd64        RDP plugin for remmina remote desktop client
+ii  remmina-plugin-vnc                            1.1.2-sipe+201604051419+next+852~ubuntu16.04.1                    amd64        VNC plugin for remmina remote desktop client
+```
