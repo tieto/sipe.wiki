@@ -137,4 +137,4 @@ Remmina will start in the background (As proof that Remmina is active you will s
 
 Now you can start Pidgin as usual, do the steps you did to make Remmina crash and capture the stack trace in the terminal when that happens with:
 
-> bt full
+    bt full
