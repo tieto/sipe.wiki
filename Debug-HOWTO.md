@@ -130,8 +130,12 @@ Because Remmina is started in a process separate from Pidgin, you will not be ab
 
 You open a new terminal and run from gdb:
 
-    (gdb) remmina
+    (gdb) file remmina
+    Reading symbols from remmina...Reading symbols from /usr/lib/debug/.build- id/52/55f707a2b9d5dc65776effa6678b8a3b9650ad.debug...done.
+    done.
     (gdb) run
+    Starting program: /usr/bin/remmina 
+    ...
 
 Remmina will start in the background (As proof that Remmina is active you will see an icon in the top bar in the gui).
 
