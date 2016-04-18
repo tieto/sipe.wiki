@@ -1,3 +1,12 @@
+## 2016-04-18
+
+* Sipe upstream (filetransfer fixes)
+	- [filetransfer: don't use ft_deallocate](http://repo.or.cz/siplcs.git/commit/a1bd12b6bdcf5d42729dba51900dcf03fc08ab55)
+	- [filetransfer: remove ft_deallocate](http://repo.or.cz/siplcs.git/commit/d8f2c668a1011042af7226fc1845a68958ad5ae3)
+	- [filetransfer: fix rejection of incoming file](http://repo.or.cz/siplcs.git/commit/bc64df44d1aa7870e1d493c40d9332e343d1bf15)
+
+* Rework of Pidgin media device selection (continuation)
+
 ## 2016-04-12
 
 * Fixed problem from yesterday with glimagesink always creating new output window
