@@ -1,14 +1,16 @@
 In order to make it possible to fix issues, debug logs are of great importance. 
 
-There are two different scenarios that require two different ways to extract logs:
+There are three different scenarios that require two different ways to extract logs (pidgin log or gdb log):
 
 1. The first one is when Pidgin crashes completely (What is called a **segfault**). 
 
 2. The second one is when Pidgin does not crash, but a certain feature that _should_ work simply does not. That could be screen sharing, voice, conferencing, ...
 
+3. The third is when you try to screen share and Remmina crashes (**segfaults**).
+
 This howto expects you are using `pidgin-sipe` installed from [sipe-collab PPA](https://launchpad.net/~sipe-collab/+archive/ubuntu/ppa).
 
-## How to debug a crash (Segfault)
+## How to debug a Pidgin crash (Segfault)
 
 First you need to install special packages that include our software plus the extra "debug-symbols".
 
@@ -122,3 +124,17 @@ ii  remmina-common                                1.1.2-sipe+201604051419+next+8
 ii  remmina-plugin-rdp                            1.1.2-sipe+201604051419+next+852~ubuntu16.04.1                    amd64        RDP plugin for remmina remote desktop client
 ii  remmina-plugin-vnc                            1.1.2-sipe+201604051419+next+852~ubuntu16.04.1                    amd64        VNC plugin for remmina remote desktop client
 ```
+## How to debug a Screen Sharing Crash (Segfault in Remmina)
+
+Because Remmina is started in a process separate from Pidgin, you will not be able to see the stack trace if you run the Pidgin-binary through the gdb-debugger. The solution is to run Remmina through gdb, and have it running in the background before you start pidgin.
+
+You open a new terminal and run from gdb:
+
+    (gdb) remmina
+    (gdb) run
+
+Remmina will start in the background (As proof that Remmina is active you will see an icon in the top bar in the gui).
+
+Now you can start Pidgin as usual, do the steps you did to make Remmina crash and capture the stack trace in the terminal when that happens with:
+
+> bt full
