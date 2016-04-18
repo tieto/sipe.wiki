@@ -128,6 +128,10 @@ ii  remmina-plugin-vnc                            1.1.2-sipe+201604051419+next+8
 
 Because Remmina is started in a process separate from Pidgin, you will not be able to see the stack trace if you run the Pidgin-binary through the gdb-debugger. The solution is to run Remmina through gdb, and have it running in the background before you start pidgin.
 
+Before you begin, make sure there isn't any remmina process already running on background. If it is so, your desktop environment's "system tray" will contain a remmina icon. Shut down that process.
+
+    killall remmina
+
 You open a new terminal and run from gdb:
 
     (gdb) file remmina
