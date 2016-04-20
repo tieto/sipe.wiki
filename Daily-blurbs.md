@@ -1,3 +1,14 @@
+## 2016-04-19 and 20
+
+* Pidgin upstream
+	- [media: don't keep last sample reference on sinks](https://bitbucket.org/xhaakon/pidgin/commits/13807c51481035797ef5ed08f5236389b03ef155)
+	- [media: switch source bin fakesink to PAUSED synchronously](https://bitbucket.org/xhaakon/pidgin/commits/e382df8b8ab4d0d2f6b18184bfaa2df0f6ab992e)
+* Refurbished Voice/Video settings tab in Pidgin preferences has been deployed to sipe-collab PPA. It has a simplified interface with just a single 'Device' combo box for each audio/video input/output. If you have e.g. a USB headset in addition to your PC sound card or multiple webcams, you can now also select which device you want to use during the call. This functionality was previously lost with Pidgin's transition to GStreamer 1.0.
+
+  The combo boxes are dynamic and should update automatically when new device is plugged in.
+
+  Under the hood the settings tab employs GstDeviceMonitor to receive the available devices and detect when a device is added or removed.
+
 ## 2016-04-18
 
 * Sipe upstream (filetransfer fixes)
