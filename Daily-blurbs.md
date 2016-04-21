@@ -1,3 +1,13 @@
+## 2016-04-21
+
+* Sipe upstream
+	- [media: properly handle remote reject](http://repo.or.cz/siplcs.git/commit/4068db92b7cb0b781ca4e92f5fb033473e2931e7)
+	- [filetransfer: fix rejection of outgoing file](http://repo.or.cz/siplcs.git/commit/09742f831a98f7f6f2ce75c0485ed4561ef15cb5)
+	- [media: avoid superfluous "Call rejected" popups](http://repo.or.cz/siplcs.git/commit/a8d5395bff42e71f588b37b3b563c7ec02a596d4)
+
+* Farstream upstream
+	- [rtpbitrateadapter: should make no adaption by default](https://lists.freedesktop.org/archives/farstream-devel/2016-April/000077.html)
+
 ## 2016-04-19 and 20
 
 * Pidgin upstream
