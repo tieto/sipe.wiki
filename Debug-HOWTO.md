@@ -86,6 +86,10 @@ GDB will print out the sequence of function calls which led to the crash. A samp
 --- output cut for brevity ---
 ```
 
+If you have a suspicion for a race condition, please always include full stack traces from all threads:
+
+    (gdb) thread apply all bt full
+
 Make a copy of this output, create an issue in [our tracker](https://github.com/tieto/sipe/issues) and attach the log. It is also helpful if you describe what steps you did to reproduce the crash.
 
 ## How to debug a malfunction in a feature that should work
