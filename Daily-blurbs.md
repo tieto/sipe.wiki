@@ -1,3 +1,14 @@
+## 2016-04-22
+
+* Sipe
+	- [applicationsharing: handle EOF from RDP channel](https://github.com/tieto/sipe/commit/19bbb6fad50984ae6bfe95fdfc810fead6ade70e)
+
+* Pidgin
+	- [gtkmedia: use distinct icon for input volume](https://github.com/tieto/pidgin/commit/d385a62eca8f6ce99a9c40c19ee9795e9b7e3b13)
+
+* GStreamer plugins base upstream
+	- [ximagesink: generate reconfigure on window handle change](https://bugzilla.gnome.org/show_bug.cgi?id=765424)
+
 ## 2016-04-21
 
 * Sipe upstream
