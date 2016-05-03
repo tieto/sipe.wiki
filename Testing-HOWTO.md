@@ -26,6 +26,6 @@ On client B:
 
 2. Test. Let client A call client B.
 
-3. Conclude. Stop logging with <ctrl>-C in the respective terminal windows where the tail-commands are running.
+3. Conclude. Stop logging with `ctrl`-C in the respective terminal windows where the tail-commands are running.
 
 4. Now you have two nice log files, test-video-A.log and test-video-B.log you can send to us.
