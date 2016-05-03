@@ -29,3 +29,14 @@ On client B:
 3. Conclude. Stop logging with `<ctrl>-c` in the respective terminal windows where the tail-commands are running.
 
 4. Now you have two nice log files, test-video-A.log and test-video-B.log you can send to us.
+
+## Test Desktop Screen Sharing
+
+On client B, start remmina in a gdb-session
+
+    (gdb) file remmina
+    Reading symbols from remmina...Reading symbols from /usr/lib/debug/.build-id/52/55f707a2b9d5dc65776effa6678b8a3b9650ad.debug...done.
+    done.
+    (gdb) run
+    Starting program: /usr/bin/remmina 
+    ...
