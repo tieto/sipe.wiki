@@ -32,7 +32,7 @@ On client B:
 
 ## Test Desktop Screen Sharing
 
-On client B, start remmina in a gdb-session
+1. On client B, start remmina in a gdb-session
 
     (gdb) file remmina
     Reading symbols from remmina...Reading symbols from /usr/lib/debug/.build-id/52/55f707a2b9d5dc65776effa6678b8a3b9650ad.debug...done.
@@ -40,3 +40,21 @@ On client B, start remmina in a gdb-session
     (gdb) run
     Starting program: /usr/bin/remmina 
     ...
+
+2. Activate logging in a separate terminal on each client.
+
+On client A:
+
+    tail -f ~/pidgin.log |& tee ~/test-screensharing-A.log
+
+On client B:
+
+    tail -f ~/pidgin.log |& tee ~/test-screensharing-B.log
+
+2. Test. Let client A share the desktop with client B.
+
+3. Conclude. Stop logging with `<ctrl>-c` in the respective terminal windows where the tail-commands are running.
+
+4. Now you have two nice log files, test-screensharing-A.log and test-screensharing-B.log you can send to us. And should the screen sharing session crash, you can catch the output from the gdb-session running on client B with:
+
+    bt full
