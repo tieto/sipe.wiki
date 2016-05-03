@@ -16,13 +16,13 @@ On both client A and client B, run the command:
 
 1. Activate logging in a separate terminal on each client.
 
-On client A:
+    On client A:
 
-    tail -f ~/pidgin.log |& tee ~/test-video-A.log
+    `tail -f ~/pidgin.log |& tee ~/test-video-A.log`
 
-On client B:
+    On client B:
 
-    tail -f ~/pidgin.log |& tee ~/test-video-B.log
+    `tail -f ~/pidgin.log |& tee ~/test-video-B.log`
 
 2. Test. Let client A call client B.
 
@@ -34,22 +34,22 @@ On client B:
 
 1. On client B, run `remmina` inside a debugger:
 
-    gdb -ex run remmina
+    `gdb -ex run remmina`
 
 2. Activate logging in a separate terminal on each client.
 
-On client A:
+    On client A:
 
-    tail -f ~/pidgin.log |& tee ~/test-screensharing-A.log
+    `tail -f ~/pidgin.log |& tee ~/test-screensharing-A.log`
 
-On client B:
+    On client B:
 
-    tail -f ~/pidgin.log |& tee ~/test-screensharing-B.log
+    `tail -f ~/pidgin.log |& tee ~/test-screensharing-B.log`
 
 2. Test. Let client A share the desktop with client B.
 
 3. Conclude. Stop logging with `<ctrl>-c` in the respective terminal windows where the tail-commands are running.
 
-4. Now you have two nice log files, test-screensharing-A.log and test-screensharing-B.log you can send to us. And should the screen sharing session crash, you can catch the output from the gdb-session running on client B with:
+4. Now you have two nice log files, `test-screensharing-A.log` and `test-screensharing-B.log` you can send to us. And should the screen sharing session crash, you can catch the backtrace from the gdb-session running on client B with:
 
-    bt full
+    `bt full`
