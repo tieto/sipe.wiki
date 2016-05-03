@@ -5,3 +5,21 @@ Please first review our [Debug HOWTO](https://github.com/tieto/sipe/wiki/Debug-H
 Below we describe the most common scenarios and how they are best tested (with full logging).
 
 In the test we have two participants. We call them A (The caller, who initiate the communication) and B (The callee, who is on the receiving end of the action).
+
+## Initial setup before testing starts
+
+On both client A and client B, run the command:
+
+    GST_DEBUG=3 G_MESSAGES_DEBUG=all NICE_DEBUG=all,libnice-nice-verbose pidgin --debug |& tee ~/pidgin.log
+    
+## Test video
+
+1. Activate logging
+
+On client A:
+
+    tail -f ~/pidgin.log |& tee ~/test-video-A.log
+
+On client B:
+
+    tail -f ~/pidgin.log |& tee ~/test-video-B.log
