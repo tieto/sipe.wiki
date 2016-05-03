@@ -12,7 +12,7 @@ On both client A and client B, run the command:
 
     GST_DEBUG=3 G_MESSAGES_DEBUG=all NICE_DEBUG=all,libnice-nice-verbose pidgin --debug |& tee ~/pidgin.log
     
-## Test video
+## Test video (Ubuntu 16.04 only)
 
 1. Activate logging in a separate terminal on each client.
 
