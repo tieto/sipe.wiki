@@ -14,7 +14,7 @@ On both client A and client B, run the command:
     
 ## Test video
 
-1. Activate logging
+1. Activate logging in a separate terminal on each client.
 
 On client A:
 
@@ -23,3 +23,9 @@ On client A:
 On client B:
 
     tail -f ~/pidgin.log |& tee ~/test-video-B.log
+
+2. Test. Let client A call client B.
+
+3. Conclude. Stop logging with <ctrl>-C in the respective terminal windows where the tail-commands are running.
+
+4. Now you have two nice log files, test-video-A.log and test-video-B.log you can send to us.
