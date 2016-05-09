@@ -8,4 +8,4 @@ In order to install our software repository on Ubuntu you open a terminal and wr
 
 If you want to participate in more extensive logging and debugging it is also a good idea to have the -dbg packages installed. You can install them with following command:
 
-    sudo apt-get install pidgin-dbg pidgin-sipe-dbg remmina-dbg
+    sudo apt-get install pidgin-dbg pidgin-sipe-dbg remmina-dbg libnice-dbg
