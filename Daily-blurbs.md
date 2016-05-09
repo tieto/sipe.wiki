@@ -1,3 +1,15 @@
+## 2016-05-09
+
+* Analyzing media compatibility with Skype for Business (UCCAPI/16.0.4339.1000 OC/16.0.4351.1000)
+	- calling
+		- audio works both ways
+		- Pidgin can see video from SfB, opposite direction still doesn't work
+		- noticed that when SfB is the call initiator, its camera image sometimes freezes for the whole duration of the call
+	- applicationsharing
+		- sharing desktop from Pidgin works
+		- SfB added new media stream which apparently contains the screencast as H264 video. Sipe has to ignore this stream in order to continue using RDP.
+		- it appears SfB no longer supports legacy FINGERPRINT calculation using custom CRC lookup table as described in [\[MS-ICE2\] 3.1.4.8.2](https://msdn.microsoft.com/en-us/library/dd905851%28v=office.12%29.aspx); switch to ordinary CRC table needs to be implemented in libnice. This breaks backward compatibility with previous versions of libnice (and that means also Sipe and Pidgin). \[MS-ICE2\] describes a compatibility mode which is not yet implemented in libnice.
+
 ## 2016-04-22
 
 * Sipe
