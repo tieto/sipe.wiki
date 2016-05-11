@@ -1,3 +1,9 @@
+## 2016-05-10 and 11
+
+Issues preventing screen sharing with Skype for Business should be solved, including previously mentioned backward compatibility break in libnice. Updated packages are just being built on Launchpad.
+
+There is [#67](https://github.com/tieto/sipe/issues/67) which still remains open, but it happens only under known conditions when Pidgin is handing presenter role to SfB client. Thus, it shouldn't be too limiting in the meantime before fix is devised.
+
 ## 2016-05-09
 
 * Analyzing media compatibility with Skype for Business (UCCAPI/16.0.4339.1000 OC/16.0.4351.1000)
