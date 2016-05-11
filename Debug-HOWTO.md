@@ -14,7 +14,7 @@ This howto expects you are using `pidgin-sipe` installed from [sipe-collab PPA](
 
 First you need to install special packages that include our software plus the extra "debug-symbols".
 
-> sudo apt-get install pidgin-dbg pidgin-sipe-dbg remmina-dbg -y
+> sudo apt-get install pidgin-dbg pidgin-sipe-dbg remmina-dbg libnice-dbg -y
 
 You also need the gdb debugger
 
