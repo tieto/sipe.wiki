@@ -8,6 +8,12 @@ There are three different scenarios that require two different ways to extract l
 
 3. The third is when you try to screen share and Remmina crashes (**segfaults**).
 
+4. You might also need to do a packet capture. You can record packets with tshark
+
+      > sudo tshark -i eth0 -w /tmp/capture.pcap -F pcapng
+
+Replace eth0 with your network interface.
+
 This howto expects you are using `pidgin-sipe` installed from [sipe-collab PPA](https://launchpad.net/~sipe-collab/+archive/ubuntu/ppa).
 
 ## How to debug a Pidgin crash (Segfault)
