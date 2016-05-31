@@ -17,12 +17,15 @@ snapcraft init
     summary: Pidgin SIPE
     description: Pidgin with MS Lync capabilities
     confinement: strict
-    parts:
+    apps:
       pidgin:
-        plugin: make
+        plugin: autotools
         source: https://github.com/tieto/pidgin.git
+        command: ./bin/pidgin
+    parts:
+      
       pidgin-sipe:
-        plugin: make
+        plugin: autotools
         source:
         after:
           - pidgin
