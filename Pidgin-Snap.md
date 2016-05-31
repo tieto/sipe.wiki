@@ -1,6 +1,9 @@
 https://developer.ubuntu.com/en/snappy/build-apps/
+
 https://developer.ubuntu.com/en/snappy/build-apps/your-first-snap/
+
 https://developer.ubuntu.com/en/snappy/build-apps/snapcraft-advanced-features/
+
 
 > $ sudo apt install snapcraft
 
@@ -16,11 +19,32 @@ snapcraft init
     confinement: strict
     parts:
       pidgin:
+        plugin: make
+        source: https://github.com/tieto/pidgin.git
       pidgin-sipe:
+        plugin: make
+        source:
+        after:
+          - pidgin
+          - gstreamer
+          - farstream
+          - libnice
+          - freerdp
+          - remmina
       gstreamer:
+        plugin: make
+        source:
       farstream:
+        plugin: make
+        source:
       libnice:
+        plugin: make
+        source:
       freerdp:
+        plugin: make
+        source: 
       remmina:
+        plugin: make
+        source:
 
 > snapcraft stage
