@@ -110,6 +110,8 @@ Or if you want even greater log verbosity:
 
 Now Pidgin will start, and you will see the debug-output on the screen. The debug is also simultaneously saved to the file pidgin.log that you find in your home directory. Now reproduce the error, create an issue in [the tracker](https://github.com/tieto/sipe/issues) here on github and attach the log with a description of the problem you have found. If your log should contain sensible information that you don't want to make public, ask us for an email you can send it to.
 
+### Package versions
+
 It is also useful for us to know which version of pidgin-sipe and related libraries you have installed so please add the output of the following command to your problem description:
 
 > dpkg --list | grep -e sipe -e pidgin -e farstream -e remmina -e nice -e freerdp
