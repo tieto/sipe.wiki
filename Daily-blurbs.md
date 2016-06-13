@@ -1,3 +1,20 @@
+## 2016-06-13
+
+A new package repository for Debian 8 (Jessie) is available since today on [openSUSE Build Service](https://build.opensuse.org/project/show/home:xhaakon:sipe). To add the repo as root:
+
+```
+wget -O- http://download.opensuse.org/repositories/home:/xhaakon:/sipe/Debian_8.0/Release.key | apt-key add -
+
+echo "deb http://download.opensuse.org/repositories/home:/xhaakon:/sipe/Debian_8.0/ ./" > /etc/apt/sources.list.d/obs-sipe.list
+```
+
+and then
+
+```
+  apt-get update
+  apt-get install pidgin pidgin-sipe
+```
+
 ## 2016-05-10 and 11
 
 Issues preventing screen sharing with Skype for Business should be solved, including previously mentioned backward compatibility break in libnice. Updated packages are just being built on Launchpad.
