@@ -10,6 +10,12 @@
 
 While in a meeting, click `Conversation -> More -> Show presentation`
 
+[[show_presentation.png]]
+
+[[remmina.png]]
+
 ## Sharing desktop
 
 While in a meeting, click `Conversation -> More -> Share my desktop`
+
+[[share_my_desktop.png]]
