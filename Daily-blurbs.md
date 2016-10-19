@@ -1,3 +1,26 @@
+## 2016-10-19
+
+If you're not feeling adventurous and instead of testing the very latest Pidgin and Sipe would prefer just infrequent verified updates, you can try new sipe-collab stable PPA.
+
+Only fixes for serious bugs will go to the stable PPA, and new features will appear only after spending enough time in regular PPA, whose operation remains unchanged. Every release of a package into stable PPA will also have its release notes and a changelog, something we have been missing up to now.
+
+Stable PPA is available only on Ubuntu 16.04 LTS.
+
+If you already use sipe-collab PPA and would like to switch to stable, I recommend uninstalling your present packages and removing the original PPA from your repository list first:
+
+```
+sudo apt-get purge libnice10 pidgin-data remmina-common libwinpr2 gir1.2-gplugin-0.0 libgplugin0
+sudo apt-add-repository --remove ppa:sipe-collab/ppa
+```
+
+Then you can proceed with adding the stable PPA and installing the packages again:
+
+```
+sudo apt-add-repository ppa:sipe-collab/stable
+sudo apt-get update
+sudo apt-get install pidgin-sipe pidgin
+```
+
 ## 2016-06-13
 
 A new package repository for Debian 8 (Jessie) is available since today on [openSUSE Build Service](https://build.opensuse.org/project/show/home:xhaakon:sipe). To add the repo as root:
