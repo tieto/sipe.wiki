@@ -8,6 +8,8 @@ _disclaimer: Our software is under heavy development and will break from time to
 
 ## Ubuntu 16.04 stable PPA
 
+Only fixes for serious bugs go to the stable PPA. New features appear only after spending enough time in `ppa:sipe-collab`.
+
 If you already use sipe-collab PPA and would like to switch to stable, I recommend uninstalling your present packages and removing the original PPA from your repository list first:
 
 ```
