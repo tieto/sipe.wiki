@@ -6,6 +6,23 @@ _disclaimer: Our software is under heavy development and will break from time to
     sudo apt-get update
     sudo apt-get install pidgin pidgin-sipe
 
+## Ubuntu 16.04 stable PPA
+
+If you already use sipe-collab PPA and would like to switch to stable, I recommend uninstalling your present packages and removing the original PPA from your repository list first:
+
+```
+sudo apt-get purge libnice10 pidgin-data remmina-common libwinpr2 gir1.2-gplugin-0.0 libgplugin0
+sudo apt-add-repository --remove ppa:sipe-collab/ppa
+```
+
+Then you can proceed with adding the stable PPA and installing the packages again:
+
+```
+sudo apt-add-repository ppa:sipe-collab/stable
+sudo apt-get update
+sudo apt-get install pidgin-sipe pidgin
+```
+
 ## Debian
 
     wget -O- http://download.opensuse.org/repositories/home:/xhaakon:/sipe/Debian_8.0/Release.key | apt-key add -
