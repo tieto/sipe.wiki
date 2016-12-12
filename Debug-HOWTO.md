@@ -102,11 +102,11 @@ Make a copy of this output, create an issue in [our tracker](https://github.com/
 
 When something does not work as expected, but Pidgin does not crash. You can use Pidgin's debug-feature to create a log. You start Pidgin from the command-prompt with:
 
-> GST_DEBUG=3 pidgin --debug |& tee ~/pidgin.log
+> GST_DEBUG=3 PURPLE_UNSAFE_DEBUG=1 pidgin --debug |& tee ~/pidgin.log
 
 Or if you want even greater log verbosity:
 
-> GST_DEBUG=3 G_MESSAGES_DEBUG=all NICE_DEBUG=all,libnice-nice-verbose pidgin --debug |& tee ~/pidgin.log
+> GST_DEBUG=3 PURPLE_UNSAFE_DEBUG=1 G_MESSAGES_DEBUG=all NICE_DEBUG=all,libnice-nice-verbose pidgin --debug |& tee ~/pidgin.log
 
 Now Pidgin will start, and you will see the debug-output on the screen. The debug is also simultaneously saved to the file pidgin.log that you find in your home directory. Now reproduce the error, create an issue in [the tracker](https://github.com/tieto/sipe/issues) here on github and attach the log with a description of the problem you have found. If your log should contain sensible information that you don't want to make public, ask us for an email you can send it to.
 
