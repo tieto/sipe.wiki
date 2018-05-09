@@ -10,7 +10,7 @@ In the test we have two participants. We call them A (the caller, who initiates 
 
 On both client A and client B, run the command:
 
-    GST_DEBUG=3 G_MESSAGES_DEBUG=all NICE_DEBUG=all,libnice-nice-verbose pidgin --debug |& tee ~/pidgin.log
+    GST_DEBUG=3 PURPLE_UNSAFE_DEBUG=1 G_MESSAGES_DEBUG=all NICE_DEBUG=all,libnice-nice-verbose pidgin --debug |& tee ~/pidgin.log
     
 ## Test video (Ubuntu 16.04 only)
 
