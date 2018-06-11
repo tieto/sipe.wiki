@@ -114,7 +114,7 @@ Now Pidgin will start, and you will see the debug-output on the screen. The debu
 
 It is also useful for us to know which version of pidgin-sipe and related libraries you have installed so please add the output of the following command to your problem description:
 
-> dpkg --list | grep -e sipe -e pidgin -e farstream -e remmina -e nice -e freerdp
+> dpkg --list | grep -e sipe -e pidgin -e farstream -e remmina -e nice -e freerdp -e winpr
 
 ```
 ii  gstreamer1.0-nice:amd64                       0.1.13+sipe+collab-201603090603+2222~ubuntu16.04.1                amd64        ICE library (GStreamer plugin)
@@ -128,6 +128,8 @@ ii  libfreerdp-shadow2:amd64                      2.0.0~git20160317.1.75ae3f5+df
 ii  libfreerdp2:amd64                             2.0.0~git20160317.1.75ae3f5+dfsg1-0~201603221017~23~ubuntu16.04.1 amd64        Free Remote Desktop Protocol library (core library)
 ii  libgstreamer-plugins-bad1.0-0:amd64           1.8.0-1ubuntu1+sipe1                                              amd64        GStreamer development files for libraries from the "bad" set
 ii  libnice10:amd64                               0.1.13+sipe+collab-201603090603+2222~ubuntu16.04.1                amd64        ICE library (shared library)
+ii  libwinpr-tools2-2:amd64                       2.0.0~git20180411.1.7a7b1802+dfsg1-2     amd64        Windows Portable Runtime Tools library
+ii  libwinpr2-2:amd64                             2.0.0~git20180411.1.7a7b1802+dfsg1-2     amd64        Windows Portable Runtime library
 ii  pidgin                                        1:3.0.0~collab-0.20620+201604121002~ubuntu16.04.1                 amd64        graphical multi-protocol instant messaging client for X
 ii  pidgin-data                                   1:3.0.0~collab-0.20620+201604121002~ubuntu16.04.1                 all          multi-protocol instant messaging client - data files
 ii  pidgin-sipe                                   1.20.1+collab-201604110746+3194~ubuntu16.04.1                     amd64        Pidgin plugin for MS Office Communicator and MS Lync
