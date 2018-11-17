@@ -22,6 +22,10 @@ First you need to install special packages that include our software plus the ex
 
 > sudo apt-get install pidgin-dbg pidgin-sipe-dbg remmina-dbg libnice-dbg -y
 
+On Ubuntu 18.04, use this command instead:
+
+> sudo apt-get install pidgin-sipe-dbgsym gstreamer1.0-nice-dbgsym libnice10-dbgsym pidgin-dbg libfreerdp-client2-2-dbgsym libfreerdp-server2-2-dbgsym libfreerdp-shadow-subsystem2-2-dbgsym libfreerdp-shadow2-2-dbgsym libfreerdp2-2-dbgsym libuwac0-0-dbgsym libwinpr-tools2-2-dbgsym libwinpr2-2-dbgsym -y
+
 You also need the gdb debugger
 
 > sudo apt-get install gdb -y
